@@ -36,6 +36,7 @@ dist/                         Published Design Lab experience
 studies/                      Briefs, notes, and process artifacts
   01-observation-engine/
 01-observation-layer/         Earlier passes retained as evidence
+resources.md                  References, techniques, and checks
 ```
 
 The two original Observation Layer builds remain in `01-observation-layer/`. They established the
