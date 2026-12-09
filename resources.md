@@ -113,10 +113,49 @@ Raid these for a specific effect mid-build.
 
 ---
 
-## 5 — Checking the work
+## 5 — Making the assets
+
+For when a study needs geometry, a rig or a video that doesn't exist yet. This is the stage that
+killed the exosuit build: the design needed a real 3D model, paid generators were gated, and
+hand-written primitives read as Minecraft. These are the ways out.
+
+### Geometry from code — no GPU, no licence, no generator
+
+- **[CadQuery](https://github.com/CadQuery/cadquery)** — the unblock. Parametric 3D CAD as short Python scripts, built on the OpenCASCADE kernel, **runs headless with no GUI**. You describe a part roughly the way you'd describe it aloud — `box`, `fillet`, edge selectors like `edges("|Z")` — and it stays parametric, so dimensions become inputs. Exports STEP, DXF, STL, VRML, AMF, 3MF. Apache-2.0, 6.2k stars. This runs in a sandbox today: original geometry, authored rather than borrowed.
+- **[OpenSCAD](https://github.com/openscad/openscad)** — the same idea with its own language, working like a 3D compiler: write a script, it renders the model. Constructive solid geometry plus extrusion of 2D outlines. Reads DXF, reads and writes STL and OFF. Aimed at mechanical parts, explicitly not artistic modelling. 10.2k stars.
+
+### Driving Blender
+
+Both need Blender installed locally — reachable from a session linked to the Mac, not from the cloud sandbox alone.
+
+- **[rust-blender-mcp](https://github.com/EL4CTEO/rust-blender-mcp)** — an MCP server in Rust exposing 26 typed tools for modelling, materials, UVs, baking, animation, rendering and export, so an agent rarely has to write Python. Each change is transactional: one undo step, a scene diff in the reply, rollback on failure. Guarded Python `exec` that can be switched off, plus a `doctor` command. Blender 4.2+, Apache-2.0. Only 9 stars — very new, treat as unproven.
+- **[claude-blender-skills](https://github.com/mromidev/claude-blender-skills)** — three complete film workflows (night FPV drone shot with physics and generated sound, an ultra-realistic forest drive, a 20-second snowy night story film), each the actual scripts behind the author's videos. MIT, 206 stars. Needs Blender 4.4+, a GPU for Cycles (theirs was an RTX 5070), Python 3, ffmpeg, numpy and scipy. Assets are your own or CC0 from Poly Haven.
+
+### Rigging and motion capture
+
+- **[UniRig](https://github.com/VAST-AI-Research/UniRig)** — SIGGRAPH 2025 automatic rigging: hand it a mesh, get back a predicted skeleton and per-vertex skinning weights from an autoregressive transformer, for humans, animals or objects. In: `.obj` `.fbx` `.glb` `.vrm`. Out: `.fbx`, mergeable into a rigged `.glb`. MIT, 2.5k stars. **Needs a CUDA GPU with 8GB+ VRAM — not runnable on the Mac.**
+- **[Motion2MixamoRig](https://github.com/MaxLiu22/Motion2MixamoRig)** — transfers movement from a video, or a pose from a photo, onto a Mixamo-rigged character. Outputs a skinned `.glb` plus motion data and a self-intersection report. Apache-2.0 code, 2.2k stars. **Licence trap: it needs SMPL-X, which is MPI-gated, non-commercial by default, and must not be redistributed.** Slow on CPU — 8–15 minutes for a 30-second clip, roughly double with hand detection.
+
+### Processing, conversion, inspection
+
+- **[assimp](https://github.com/assimp/assimp)** — the universal adapter. Imports 40+ 3D formats into one in-memory structure (FBX, COLLADA, glTF, STL, 3MF, IFC and more), exports a smaller set, and post-processes meshes: normals, tangents, triangulation, duplicate-vertex removal. Modified 3-clause BSD, so it links statically. Bindings across C#, Python, JS/Node, Rust and others. 13.2k stars. This is the piece that gets CadQuery output into something Three.js can load.
+- **[Open3D](https://github.com/isl-org/Open3D)** — 3D data structures and algorithms, scene reconstruction, surface alignment, PBR rendering, GPU acceleration, and ML hooks into PyTorch and TensorFlow. C++ and Python. 14.2k stars.
+- **[PyVista](https://github.com/pyvista/pyvista)** — NumPy-native mesh analysis and plotting: clip, slice, threshold, smooth, then render from a script, a notebook or CI. Ships a CLI for plotting, format conversion and mesh validation. MIT, 3.8k stars. The lighter choice when the job is "look at this mesh and check it."
+- **[glTFast](https://github.com/Unity-Technologies/com.unity.cloud.gltfast)** — Unity's glTF import/export library, Apache-2.0, 127 stars. **Only relevant if a study goes to Unity** — irrelevant for web work, where Three.js loads glTF directly.
+
+### Video and recording
+
+- **[Remotion](https://github.com/remotion-dev/remotion)** — videos written as React components, rendered via Node, Lambda, Vercel or in-browser. 78.4k stars. **Not plain open source: it carries a special licence and some uses require a company licence.** Read `LICENSE.md` before anything that isn't personal.
+- **[VHS](https://github.com/charmbracelet/vhs)** — terminal sessions as GIF, MP4, WebM or PNG frames, scripted in a `.tape` file (`Type`, `Enter`, `Sleep`, `Set`). Needs `ttyd` and `ffmpeg`. MIT, 21k stars. Direct use here: recording a build or CLI step for a study README, instead of pasting a wall of terminal output.
+
+---
+
+## 6 — Checking the work
 
 The step that catches "why does this look cheap" before it ships. Maps directly onto points 3 and 5
 of the operating rule.
+
+Section 5 above is where an asset gets made; this is where the finished page gets judged.
 
 ### Verification tooling
 
@@ -192,3 +231,4 @@ Named so they're visible rather than discovered mid-build.
 - **Shader and motion fundamentals.** Still no source here that teaches GLSL, WebGL or easing from the ground up. ThreeUI Community narrows the gap — it's readable, MIT-licensed, procedurally generated Three.js and shader source — but reading finished components is not the same as learning the underlying library. The heat-shimmer, oil-slick hover and particle work in the best references all sit behind this.
 - **Typography as craft.** `better-typography` is a checklist, not an education. `sumukh.art` covers text *effects*, which is a different thing from typesetting.
 - **Original imagery.** Partly addressed by `vane-gpt-image-skills`, but generation happens outside this repo's workflow.
+- **Original 3D geometry — now closed.** CadQuery authors parametric geometry from Python with no GPU and no generator, and assimp converts it to something the web can load. The exosuit failed for want of exactly this.
