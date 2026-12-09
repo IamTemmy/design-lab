@@ -33,7 +33,9 @@ Each of these has a signature interaction that could carry a study.
 - **[hermeus.com](https://hermeus.com)** — engine heat-shimmer distorting the headline behind it. Thematic detail used as the UI effect rather than a generic blur. Shader work; blocked on the shader gap below.
 - **[lucasmartinic.com](https://lucasmartinic.com)** — pixel-art studio room that is *actually* real-time 3D with a low-fi render style on top. Proof that a deliberate constraint beats chasing fidelity.
 - **[xbox.activetheory.dev/en/map](https://xbox.activetheory.dev/en/map)** — 20 years of console history as an explorable drifting map. By [Active Theory](https://atlab.io).
+- **[juan.arregu.in](https://juan.arregu.in)** — Staff product designer. The mechanic is an embedded terminal: a real prompt with tab-complete and runnable commands, used as navigation. One of them, `/Agents`, serves an `agent.md`, so the site addresses machine readers as well as human ones. Painted fresco portrait header on dark brown; warm and editorial, which makes the terminal land harder by contrast.
 - **[jyothishvm.com](https://www.jyothishvm.com)** — ranked third of the portfolio batch, but heavily JS-rendered and never actually read. **Needs a screenshot or an `explain-interface` pass before it can be used.**
+- **[jacksonmayne.com](https://jacksonmayne.com)** — product designer and developer. Only metadata came back on fetch, so nothing is known about the interactions. **Unread — same state as jyothishvm.**
 
 ### Craft reference — study, don't rebuild
 
@@ -44,6 +46,15 @@ Well-made sites where the lesson is restraint, hierarchy and finish rather than 
 - **[aniketpawar.com](https://www.aniketpawar.com)** — developer portfolio with craft and animation demos.
 - **[swamii.me](https://swamii.me)** — motion and SVG animation touches; transparent about its own influences.
 - **[ripgrim.com](https://www.ripgrim.com)** — deliberately minimal, almost anti-portfolio. The study in restraint.
+- **[tirumalach.com](https://tirumalach.com)** — product designer, Hyderabad, 8+ years. Conventional structure done cleanly: anchored nav, count-up stat panel, a "Puffy UI" mascot linking to a side project. Useful as a baseline, not a source of mechanics.
+
+### Reference only — author has asked not to be rebuilt
+
+- **[nexvyn.dev](https://nexvyn.dev)** — design engineer. Worth seeing: a pixel sheep sprite hiding an `/island` game page, and a project called *kudos* that turns GitHub stars and X followers into a celebration video. **The page carries a meta tag asking AI assistants not to reproduce or rebuild the site.** Look at it, learn from it, don't clone it.
+
+> Worth making a habit: before a site enters the build queue, check for a stated restriction —
+> a meta tag, a licence, a line in the footer. A repo built on studying other people's work
+> should be the first to honour the ones who say no.
 
 ---
 
@@ -55,7 +66,8 @@ The step that builds skill, and the one easiest to skip.
 - Same repo → **`teardown`** (technical illustration as configurable SVG) and **`variant`** (build several versions of a component to compare side by side).
 - **[scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill)** — nine complete shipped scroll-driven builds as readable source (481-frame scroll film storefront, parallax expedition site, WebGL face, WebGL contact footer), plus a house style guide distilled from 317 builds and scroll patterns in vanilla code. Instructions, patterns and scripts are MIT; the library builds stay © Scrolltide — readable, not republishable.
 - **[mesh3d blog](https://mesh3d.gallery/blog)** — written breakdowns and interviews, when a human explanation beats a machine one.
-- **Open source to read rather than run:** `mintdotgg/bookshelf`, `brunosimon/folio-2025`. Complete, shipped, award-level work with the source open. Rare.
+- **[chanhdai.com](https://chanhdai.com)** — the most directly useful thing in the whole pantry for this step. A polished design-engineer portfolio whose **entire source is MIT on GitHub** at [ncdai/chanhdai.com](https://github.com/ncdai/chanhdai.com) (~2.4k stars). Next.js 16, React 19, Tailwind 4, Base UI, shadcn. Ships ~80 registry items, 51 components, 14 blocks. Details worth reading for: a ⌘K command palette, a cursor-following element, an optional click sound, a wheel picker, and a 404 page with a playable brick-breaker. A finished portfolio you can read end to end is rarer than a finished demo.
+- **Open source to read rather than run:** `mintdotgg/bookshelf`, `brunosimon/folio-2025`, `ncdai/chanhdai.com`. Complete, shipped work with the source open. Rare.
 
 ---
 
@@ -91,6 +103,8 @@ Raid these for a specific effect mid-build.
   - **`src/shaders/bookshelf/` is generated from the complete-shelf project** — the same build that's in this pantry's queue via [mintdotgg/bookshelf](https://github.com/mintdotgg/bookshelf). It's a 4,241-line build artefact marked do-not-edit, and ThreeUI's third-party notices don't mention it. Read the original repo instead: cleaner source, unambiguous licence.
   - **Using it teaches nothing; reading it might.** Their own docs say the components expose variants and controls, and going past those means editing the source. Study material, not a shortcut.
   - Several unrelated projects are called `three-ui`. The one meant here is `MengTo/threeui`.
+- **[glassen](https://glassen.mintlify.site/)** — elastic glass as an npm library: pull, stretch and reshape refractive lenses over live content. Rust drives the geometry and spring motion, WebGL 2 does the refraction. Supports SVG paths and masks as lens shapes, images / DOM / GPU textures as sources, and nested scenes with rigid-body physics. Ships a `SKILL.md` agent guide alongside the human docs. The nearest thing in the pantry to the hermeus heat-shimmer problem — same family of trick, packaged.
+- **[sumukh.art](https://www.sumukh.art)** — portfolio whose "Moods" section is really a collection of 14 text-effect studies: Text Tear, Liquid Morph, Paint Drip, Metallic Glow and more. Next.js, React, Three.js, Motion. Also carries a drag-a-rod physics toy in the footer. Go for the text effects — that's a category nothing else here covers.
 - **[scroll-world](https://github.com/oso95/scroll-world)** — scroll-driven camera flight through 3D scenes. Generates video assets via paid APIs, roughly $27 for a 6-scene page. Read the `scrub-engine.js` approach; don't necessarily run it.
 - **[archify](https://github.com/tt-a1i/archify)** · **[diagram-design](https://github.com/cathrynlavery/diagram-design)** — self-contained interactive HTML/SVG diagrams, for when a study needs to *explain* a system rather than decorate one. diagram-design's own rules are worth stealing outright: one accent colour, 1px hairlines, no shadows, coordinates on a 4px grid.
 - **[ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template)** — rebuilds a site from its URL as a Next.js app. Legitimate use is the one its README names: learning how a production site achieves a layout or animation. Not for passing work off as your own.
@@ -157,7 +171,7 @@ Shared for this project but not in use. Recorded with the reason so they don't g
 |---|---|
 | [mindcase.co](https://mindcase.co) | Paid web-data API — 250+ endpoints over 120+ platforms for agent scraping. Real tool, wrong project. |
 | [mascofast.com](https://mascofast.com) | AI mascot generator with animation, $9–89/mo. Produces output, teaches nothing. Belongs with a project that needs a mascot. |
-| [scrolltide.co](https://www.scrolltide.co) | $299 lifetime — 180 templates, 146 components, 177 shaders, delivered as prompts for an AI builder. The shader count is tempting given the gap below, but prompts-that-generate-finished-sites run against the method here. The free skill in section 2 carries the readable source, which is the useful half. |
+| [scrolltide.co](https://www.scrolltide.co) | $299 lifetime. [182 templates](https://www.scrolltide.co/templates) — hero sections, landing pages, 3D sites — each delivered as a *prompt* to paste into an AI builder rather than as source. **8 are free:** Otis, SELENE, NAÏADE, Glacier, Fluxora, Visor, Monsoon, Aurora. Previews are worth browsing for ideas; the prompts run against the method here. The free skill in section 2 carries the readable source, which is the half that teaches anything. |
 
 ## Unresolved
 
@@ -176,5 +190,5 @@ only by screenshotting the posts.
 Named so they're visible rather than discovered mid-build.
 
 - **Shader and motion fundamentals.** Still no source here that teaches GLSL, WebGL or easing from the ground up. ThreeUI Community narrows the gap — it's readable, MIT-licensed, procedurally generated Three.js and shader source — but reading finished components is not the same as learning the underlying library. The heat-shimmer, oil-slick hover and particle work in the best references all sit behind this.
-- **Typography as craft.** `better-typography` is a checklist, not an education.
+- **Typography as craft.** `better-typography` is a checklist, not an education. `sumukh.art` covers text *effects*, which is a different thing from typesetting.
 - **Original imagery.** Partly addressed by `vane-gpt-image-skills`, but generation happens outside this repo's workflow.
