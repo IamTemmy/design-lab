@@ -68,7 +68,7 @@ Well-made sites where the lesson is restraint, hierarchy and finish rather than 
 
 ### Reference only — author has asked not to be rebuilt
 
-- **[nexvyn.dev](https://nexvyn.dev)** — worth seeing: a pixel sheep sprite hiding an `/island` game page, and a project called *kudos* that turns GitHub stars and X followers into a celebration video. **The page carries a meta tag asking AI assistants not to reproduce or rebuild the site.** Look at it, learn from it, don't clone it.
+- **[nexvyn.dev](https://nexvyn.dev)** — worth seeing: a pixel sheep sprite hiding an `/island` game page, and a project called *kudos* that turns GitHub stars and X followers into a celebration video. **The page carries a meta tag asking AI assistants not to reproduce or rebuild the site** (`<meta name="ai-notice">`). Look at it, learn from it, don't clone it. Two interface ideas on its homepage, general enough to redraw in your own language: a pen stroke that draws itself under a word on hover ("Design Engineer"), and a small card that peeks out of an inline link on hover ("book a call" opens a mini calendar). Snaggboard drew its own corkboard versions (a red pen circling a date; a group's index card peeking from behind its name) without taking anything of the site's.
 
 > Standing rule: before a site enters the build queue, check for a stated restriction — a meta tag,
 > a licence, a line in the footer. Anyone studying other people's work should be first to honour
@@ -115,6 +115,8 @@ Raid these for a specific effect mid-build.
   - **`src/shaders/bookshelf/` is generated from the complete-shelf project** — the same build listed above via [mintdotgg/bookshelf](https://github.com/mintdotgg/bookshelf). It's a 4,241-line artefact marked do-not-edit, and ThreeUI's third-party notices don't mention it. Read the original repo instead: cleaner source, unambiguous licence.
   - **Using it teaches nothing; reading it might.** Their own docs say the components expose variants and controls, and going past those means editing the source.
   - Several unrelated projects are called `three-ui`. The one meant here is `MengTo/threeui`.
+
+  **Catalog pieces worth an idea, not code.** [Filmstrip carousel](https://threeui.com/ui-elements/character-carousel/character-filmstrip) (cards on a rail that leans back on both sides, the middle one near) became Snaggboard's officers and homepage marketplace strip, redrawn from scratch; [Sketchbook](https://threeui.com/css/sketchbook) (paper pages that turn and curl) and [Engraved Certificate](https://threeui.com/ui-elements/engraved-certificate) (guilloche lines) are kept as ideas. Most of the rest is glow-on-black 3D: wrong for a paper look, and heavy on a phone.
 - **[glassen](https://glassen.mintlify.site/)** — elastic glass as an npm library: pull, stretch and reshape refractive lenses over live content. Rust drives the geometry and spring motion, WebGL 2 does the refraction. SVG paths and masks as lens shapes; images, DOM or GPU textures as sources; nested scenes with rigid-body physics. Ships a `SKILL.md` agent guide. The nearest packaged thing to the hermeus heat-shimmer problem.
 - **[sumukh.art](https://www.sumukh.art)** — portfolio whose "Moods" section is really 14 text-effect studies: Text Tear, Liquid Morph, Paint Drip, Metallic Glow and more. Next.js, React, Three.js, Motion. Go for the text effects — a category nothing else here covers.
 - **[scroll-world](https://github.com/oso95/scroll-world)** — scroll-driven camera flight through 3D scenes. Generates video assets via paid APIs, roughly $27 for a 6-scene page. Read the `scrub-engine.js` approach; don't necessarily run it.
@@ -130,6 +132,10 @@ The step that catches "why does this look cheap" before it ships.
 ### Verification tooling
 
 - **`scripts/scrollshot.mjs`** from [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) — Node + Playwright, captures the page at 0 / 25 / 50 / 75 / 100% scroll on desktop and phone, and flags a pinned stage that has stopped moving. Setup: `npm i -D playwright && npx playwright install chromium`, once per project. Catches the failure mode where a scroll-driven build ships without anyone having seen its intermediate states.
+
+### Accessibility patterns worth copying
+
+- **[apple.com](https://www.apple.com)** — the homepage's auto-rotating entertainment gallery carries a 24px grey play/pause circle beside its dots. WCAG 2.2.2 (Pause, Stop, Hide) requires a pause on anything that moves on its own for more than 5 seconds; this is the quiet way to meet it. Stopping only on hover or focus doesn't count.
 
 ### Anti-slop checks
 
