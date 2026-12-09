@@ -79,6 +79,11 @@ Raid these for a specific effect mid-build.
   [sv-matrix](https://sv-matrix.vercel.app) (50+ dot-matrix loaders) ·
   [sv-efferd](https://sv-efferd.pages.dev) (60+ marketing blocks)
 - **[rareui.com](https://rareui.com)** — free and open source. 31+ animated React components on Tailwind + Motion, one file each, installable individually via the shadcn CLI. The React/Motion counterpart to the Svelte sets above.
+- **[threeui.com](https://threeui.com)** — Meng To's Three.js / WebGL component library, and the closest thing here to the shader gap below. Open-core:
+  - **Community** is genuinely open — [MengTo/threeui](https://github.com/MengTo/threeui), MIT, ~164 browsable effects (50 parent components, 111 routes, 141 free variants, 23 standalone). Procedural 3D hero sections, shader backgrounds, text effects, buttons. Published as a shadcn registry and on npm as `@designcodeio/threeui`. Bundled fonts are SIL OFL 1.1; the Three.js runtime stays MIT. Catalog thumbnails served from threeui.com are *not* redistributed with the repo, so a fork preserves source, not previews.
+  - **Pro** is $299 lifetime or $199/year, delivered through an authenticated CLI. Pro and Beta components are filtered out of the public source before it's generated.
+  - Honest limit, from their own docs: the components expose variants and controls, and going past those means editing the source. Using it teaches nothing; reading it might. Treat the Community source as shader and Three.js material to study, not a shortcut.
+  - Name collision warning: several unrelated projects are called `three-ui`. The one meant here is `MengTo/threeui`.
 - **[scroll-world](https://github.com/oso95/scroll-world)** — scroll-driven camera flight through 3D scenes. Generates video assets via paid APIs, roughly $27 for a 6-scene page. Read the `scrub-engine.js` approach; don't necessarily run it.
 - **[archify](https://github.com/tt-a1i/archify)** · **[diagram-design](https://github.com/cathrynlavery/diagram-design)** — self-contained interactive HTML/SVG diagrams, for when a study needs to *explain* a system rather than decorate one. diagram-design's own rules are worth stealing outright: one accent colour, 1px hairlines, no shadows, coordinates on a 4px grid.
 - **[ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template)** — rebuilds a site from its URL as a Next.js app. Legitimate use is the one its README names: learning how a production site achieves a layout or animation. Not for passing work off as your own.
@@ -163,6 +168,6 @@ only by screenshotting the posts.
 
 Named so they're visible rather than discovered mid-build.
 
-- **Shader and motion fundamentals.** Nothing here teaches GLSL, WebGL or easing from the ground up. The heat-shimmer, oil-slick hover and particle work in the best references are all shader work. Biggest hole, and it blocks at least one queued build.
+- **Shader and motion fundamentals.** Still no source here that teaches GLSL, WebGL or easing from the ground up. ThreeUI Community narrows the gap — it's readable, MIT-licensed, procedurally generated Three.js and shader source — but reading finished components is not the same as learning the underlying library. The heat-shimmer, oil-slick hover and particle work in the best references all sit behind this.
 - **Typography as craft.** `better-typography` is a checklist, not an education.
 - **Original imagery.** Partly addressed by `vane-gpt-image-skills`, but generation happens outside this repo's workflow.
