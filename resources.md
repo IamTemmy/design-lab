@@ -79,11 +79,18 @@ Raid these for a specific effect mid-build.
   [sv-matrix](https://sv-matrix.vercel.app) (50+ dot-matrix loaders) ·
   [sv-efferd](https://sv-efferd.pages.dev) (60+ marketing blocks)
 - **[rareui.com](https://rareui.com)** — free and open source. 31+ animated React components on Tailwind + Motion, one file each, installable individually via the shadcn CLI. The React/Motion counterpart to the Svelte sets above.
-- **[threeui.com](https://threeui.com)** — Meng To's Three.js / WebGL component library, and the closest thing here to the shader gap below. Open-core:
-  - **Community** is genuinely open — [MengTo/threeui](https://github.com/MengTo/threeui), MIT, ~164 browsable effects (50 parent components, 111 routes, 141 free variants, 23 standalone). Procedural 3D hero sections, shader backgrounds, text effects, buttons. Published as a shadcn registry and on npm as `@designcodeio/threeui`. Bundled fonts are SIL OFL 1.1; the Three.js runtime stays MIT. Catalog thumbnails served from threeui.com are *not* redistributed with the repo, so a fork preserves source, not previews.
-  - **Pro** is $299 lifetime or $199/year, delivered through an authenticated CLI. Pro and Beta components are filtered out of the public source before it's generated.
-  - Honest limit, from their own docs: the components expose variants and controls, and going past those means editing the source. Using it teaches nothing; reading it might. Treat the Community source as shader and Three.js material to study, not a shortcut.
-  - Name collision warning: several unrelated projects are called `three-ui`. The one meant here is `MengTo/threeui`.
+- **[threeui.com](https://threeui.com)** — Meng To's Three.js / WebGL library, and the best shader material in the pantry. Forked to [IamTemmy/threeui](https://github.com/IamTemmy/threeui); upstream is [MengTo/threeui](https://github.com/MengTo/threeui). MIT, 142 MB checked out (mostly assets).
+
+  **Where the useful part lives.** `src/components/` is the catalog site's own UI — ignore it. The library is `src/shaders/`: 47 effect directories, each typically a renderer, a shader file, and a thin React wrapper. The GLSL is hand-written and commented with intent, not minified or generated — `crt/crtShaders.ts` is 115 readable lines that annotate what each analogue artefact is imitating. That is the thing worth having: shader source written by someone who could explain it.
+
+  **Effects that map to work already queued here:** `crt` · `liquid-metal-button` · `warp-field` · `constellation-field` · `dot-matrix` · `semantic-bloom` · `data-pixel-arc` · `predictive-arc` · `energy-orb` · `laser` · `uplink-loader`.
+
+  **Caveats.**
+  - **Pro is not in the repo** — $299 lifetime or $199/year, delivered through an authenticated CLI. Pro and Beta modules are filtered out before the public source is generated. The fork holds the Community half, which is the half the licence covers.
+  - **A fork preserves source, not previews.** Catalog thumbnails load from threeui.com and are explicitly not redistributed.
+  - **`src/shaders/bookshelf/` is generated from the complete-shelf project** — the same build that's in this pantry's queue via [mintdotgg/bookshelf](https://github.com/mintdotgg/bookshelf). It's a 4,241-line build artefact marked do-not-edit, and ThreeUI's third-party notices don't mention it. Read the original repo instead: cleaner source, unambiguous licence.
+  - **Using it teaches nothing; reading it might.** Their own docs say the components expose variants and controls, and going past those means editing the source. Study material, not a shortcut.
+  - Several unrelated projects are called `three-ui`. The one meant here is `MengTo/threeui`.
 - **[scroll-world](https://github.com/oso95/scroll-world)** — scroll-driven camera flight through 3D scenes. Generates video assets via paid APIs, roughly $27 for a 6-scene page. Read the `scrub-engine.js` approach; don't necessarily run it.
 - **[archify](https://github.com/tt-a1i/archify)** · **[diagram-design](https://github.com/cathrynlavery/diagram-design)** — self-contained interactive HTML/SVG diagrams, for when a study needs to *explain* a system rather than decorate one. diagram-design's own rules are worth stealing outright: one accent colour, 1px hairlines, no shadows, coordinates on a 4px grid.
 - **[ai-website-cloner-template](https://github.com/JCodesMore/ai-website-cloner-template)** — rebuilds a site from its URL as a Next.js app. Legitimate use is the one its README names: learning how a production site achieves a layout or animation. Not for passing work off as your own.
