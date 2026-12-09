@@ -40,6 +40,7 @@ Where to go when there's no question yet, or the question needs sharpening.
 | [inspora.design](https://inspora.design) | Curated visual design feed — dashboards, components, widgets, illustration. Filters for Web, Branding, Product, Motion, 3D, Print. Broader and flatter than mesh3d. |
 | [recent.design](https://recent.design) | Similar feed, plus dedicated galleries for launch videos, OG images, app icons, app store screenshots. Also runs a design job board. |
 | Awwwards [3D](https://www.awwwards.com/websites/3d/) · [WebGL](https://www.awwwards.com/websites/webgl/) · [Experimental](https://www.awwwards.com/websites/experimental/) | Go straight to these category pages, not the homepage. The general feed is mostly agency marketing sites. |
+| [60fps.design](https://60fps.design/) | **The motion reference, and unlike anything else here.** ~2,150 real interactions from ~499 shipped iOS apps — Airbnb, Revolut, Duolingo, the App Store — recorded and broken down frame by frame. Filter by gesture (drag, swipe, pinch), by pattern (onboarding, loading, splash) or by effect (bounce, spin, spring physics). Not components to copy: evidence of how good motion actually behaves. Also ships an MCP offering as design reference for agents. |
 
 ### Build queue — sites with a mechanic worth owning
 
@@ -103,6 +104,30 @@ Raid these for a specific effect mid-build.
   [sv-matrix](https://sv-matrix.vercel.app) (50+ dot-matrix loaders) ·
   [sv-efferd](https://sv-efferd.pages.dev) (60+ marketing blocks)
 - **[rareui.com](https://rareui.com)** — free and open source. 31+ animated React components on Tailwind + Motion, one file each, installable individually via the shadcn CLI. The React/Motion counterpart to the Svelte sets above.
+
+### React component libraries — pick one or two, don't collect them
+
+These overlap heavily. All are React + Tailwind, all install through the shadcn CLI, and **all of
+them now ship an MCP server or an agent skill** — the category has reorganised itself around agent
+consumption. Nearly all are freemium: an MIT core with a paid Pro tier around $200–250.
+
+Collecting eight of these is noise. Knowing one well beats browsing all of them.
+
+| Library | Focus | Free tier | Paid |
+|---|---|---|---|
+| [beui.dev](https://beui.dev/) | Broadest, and the best free default. 237 React + 89 React Native components, charts, micro-interactions, sounds. Framer Motion + Tailwind; RN side uses Reanimated and Gesture Handler. | MIT, substantial | Pro ~$199–249 lifetime |
+| [bencho.dev](https://bencho.dev/) | 100+ interaction blocks — Radar, Dice, Genie effect, Flap board, Swipe deck — **tagged by gesture** (drag, hover, press, swipe, slide) rather than by component type. That taxonomy is the real value: it's a way of thinking about interaction, not just a catalogue. | Unclear from the site | Has pricing + sponsor pages |
+| [affectui.com](https://www.affectui.com/) | AI-product and SaaS specific: Agent Tree, Approval Card, Agent Graph, Agent Inbox, KPI Board. 291 items. One `.tsx` per component with styles inline — no Tailwind or animation dependency. | 75 items, MIT | Pro from $249 one-time |
+| [boardui.com](https://www.boardui.com/) | Dashboards and agentic interfaces. 105 components including 19 chart types, 400+ design tokens, 18 Pro templates. React 19.2, Tailwind v4, React Aria, TanStack Table. | MIT core, public repo | €149 / €199 lifetime / €349 for 5 devs |
+| [originkit.dev](https://www.originkit.dev/) | Animated web components, also usable in Framer. | Free — **licence not stated on the site** | — |
+| [21st.dev](https://21st.dev/) | Marketplace scale rather than a curated set: ~12,000 components, 510 templates, 1,064 themes, **426 shaders**, 29,000 icons. Copy-prompt button per component for pasting into an agent. | Browse everything; 2 copies/day | From $6/mo billed yearly |
+
+> Two caveats. **21st.dev doesn't state a library-wide licence** — it says code lands in your repo
+> "as source you own," which is not the same thing; read the terms before depending on it. Its 426
+> shaders are tempting against the shader gap, but unverified licensing makes that a poor place to
+> source from. Same for originkit, which is free but silent on terms.
+
+- **[horizonx.so](https://horizonx.so/)** — not a component library: an **asset** subscription. UI kits and templates, but also textures, shaders, cursors, device mockups, 3D environments, game assets, icons, sounds and 3D models. MCP server, Figma plugin, desktop app. $24.99 / $39.99 / $99.99 a month with download caps, commercial licence included; open-source packs keep their original licence. The only subscription in the brain box — judge it against what a month actually produces.
 - **[threeui.com](https://threeui.com)** — Meng To's Three.js / WebGL library, and the best shader material here. Forked to [IamTemmy/threeui](https://github.com/IamTemmy/threeui); upstream is [MengTo/threeui](https://github.com/MengTo/threeui). MIT, 142 MB checked out (mostly assets).
 
   **Where the useful part lives.** `src/components/` is the catalog site's own UI — ignore it. The library is `src/shaders/`: 47 effect directories, each typically a renderer, a shader file, and a thin React wrapper. The GLSL is hand-written and commented with intent, not minified or generated — `crt/crtShaders.ts` is 115 readable lines annotating what each analogue artefact imitates. Shader source written by someone who could explain it.
@@ -132,6 +157,7 @@ The step that catches "why does this look cheap" before it ships.
 ### Verification tooling
 
 - **`scripts/scrollshot.mjs`** from [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill) — Node + Playwright, captures the page at 0 / 25 / 50 / 75 / 100% scroll on desktop and phone, and flags a pinned stage that has stopped moving. Setup: `npm i -D playwright && npx playwright install chromium`, once per project. Catches the failure mode where a scroll-driven build ships without anyone having seen its intermediate states.
+- **Motion Agent** from [transitions.dev](https://transitions.dev/) — `npx transitions-agent` scans a codebase, scores its motion 0–100, and suggests fixes. It can open pull requests, and a GitHub Action can gate merges on the score. A linter for animation quality is a genuinely unusual thing to have; this is the only one here. The same site carries 48+ CSS and React transitions (card resize, modal open/close, toggles, tooltips, accordions, shimmer text), a prompt-to-component builder, an MCP server, and a **Motion Skill** — a downloadable `.md` that teaches a coding agent the transition set. Free tier plus a Pro tier; repo is `Jakubantalik/transitions.dev`, licence not stated on the site.
 
 ### Accessibility patterns worth copying
 
@@ -247,6 +273,7 @@ Recorded with the reason so they don't get re-litigated.
 
 | Link | Why parked |
 |---|---|
+| [mint.studioeightlab.com](https://mint.studioeightlab.com/) | Not a design resource at all — an NFT mint page for 721 onchain "BitSeed" pixel characters on Ethereum, 0.005 ETH each, two per wallet. Filed here only so it doesn't get re-checked. |
 | [scrolltide.co](https://www.scrolltide.co) | $299 lifetime. [182 templates](https://www.scrolltide.co/templates) — hero sections, landing pages, 3D sites — each delivered as a *prompt* to paste into an AI builder rather than as source. **8 are free:** Otis, SELENE, NAÏADE, Glacier, Fluxora, Visor, Monsoon, Aurora. Previews are worth browsing for ideas; the prompts teach nothing. The free skill under *Understanding how it was built* carries the readable source, which is the half that does. |
 
 ## Unresolved
@@ -265,6 +292,7 @@ screenshotting the posts.
 Named so they're visible rather than discovered mid-build.
 
 - **Shader and motion fundamentals.** Still no source here that teaches GLSL, WebGL or easing from the ground up. ThreeUI Community narrows it — readable, MIT, procedurally generated Three.js and shader source — but reading finished components is not the same as learning the underlying library.
+- **Motion fundamentals — narrowed, not closed.** `60fps.design` shows what good motion looks like, frame by frame, from apps that shipped it; `transitions.dev` scores motion in a codebase and ships a skill file teaching the transition set. Between them you can recognise and audit good motion. Neither teaches easing curves, spring physics or timing from first principles.
 - **Typography as craft.** `better-typography` is a checklist, not an education. `sumukh.art` covers text *effects*, which is a different thing from typesetting.
 - **Hardware, entirely.** See the stub above.
 - **Original imagery.** Partly addressed by `vane-gpt-image-skills`, but generation happens outside this workflow.
