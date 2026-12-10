@@ -224,6 +224,11 @@ Double-duty: these serve sensor and point-cloud work as much as asset pipelines.
 
 ## Video and recording
 
+- **[prompt-motion.com](https://prompt-motion.com/)** — the reference layer for the two tools below. ~244 AI motion-graphics videos, each paired with **the prompt or skill that produced it**, filterable by category: kinetic type, charts, particles, code. Entries are marked either *Prompt* (text for one video) or *Skill* (installable instructions for a consistent style across many). Every video was made with Claude Opus; creators rendered with Remotion, HyperFrames or plain HTML. Free, including a "customize a prompt" tool; Pro is a waitlist with no price yet. Submissions come from X and are checked by hand.
+
+  The **charts** and **code** categories are the ones that matter for engineering work — animated data visualisation and animated code walkthroughs are how a sensor result or a build log becomes something watchable.
+
+  **Licence:** videos and prompts belong to their creators, and each entry links back to the creator's original X post; the site states no terms of its own. Read them to learn how a motion prompt is *structured* — that's the transferable part. Lifting one verbatim to produce a lookalike is someone else's work wearing your name.
 - **[Remotion](https://github.com/remotion-dev/remotion)** — videos written as React components, rendered via Node, Lambda, Vercel or in-browser. 78.4k stars. **Not plain open source: it carries a special licence and some uses require a company licence.** Read `LICENSE.md` before anything that isn't personal.
 - **[VHS](https://github.com/charmbracelet/vhs)** — terminal sessions as GIF, MP4, WebM or PNG frames, scripted in a `.tape` file (`Type`, `Enter`, `Sleep`, `Set`). Needs `ttyd` and `ffmpeg`. MIT, 21k stars. Useful anywhere a README would otherwise carry a wall of pasted terminal output — firmware flashing, build steps, CLI demos.
 
