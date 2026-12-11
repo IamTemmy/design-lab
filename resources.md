@@ -56,6 +56,10 @@ Each has a signature interaction that could carry a study.
 - **[jyothishvm.com](https://www.jyothishvm.com)** — heavily JS-rendered and never actually read. **Needs a screenshot or an `explain-interface` pass before it can be used.**
 - **[jacksonmayne.com](https://jacksonmayne.com)** — product designer and developer. Only metadata came back on fetch. **Unread — same state as jyothishvm.**
 
+### Archived studies
+
+- **[Follow a Thread](./prototypes/follow-a-thread/index.html)** — Snaggboard corkboard study. Pick a spool to draw a cord from an event flyer to related campus papers. Open the HTML locally to try the three sample threads.
+
 ### Craft reference — study, don't rebuild
 
 Well-made sites where the lesson is restraint, hierarchy and finish rather than a mechanic.
