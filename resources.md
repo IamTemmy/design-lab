@@ -70,6 +70,7 @@ Well-made sites where the lesson is restraint, hierarchy and finish rather than 
 - **[swamii.me](https://swamii.me)** — motion and SVG animation touches; transparent about its own influences.
 - **[ripgrim.com](https://www.ripgrim.com)** — deliberately minimal, almost anti-portfolio. The study in restraint.
 - **[tirumalach.com](https://tirumalach.com)** — conventional structure done cleanly: anchored nav, count-up stat panel, a "Puffy UI" mascot linking to a side project. A baseline, not a source of mechanics.
+- **[midejohnson.xyz](https://www.midejohnson.xyz/)** — brand and visual designer in Lagos: identities, packaging, social visuals, motion graphics. **The only entry here for a non-interface discipline**, which is why it earns a place — everything else in the brain box is interaction and interface, nothing covers identity, packaging or typography-as-branding. Be clear about where the value sits: the site itself is plain static HTML with WebP images and no framework, and the actual work lives on Behance behind project links. Study the work, not the build. One interaction choice is worth stealing: the motion section says *tap any film to watch it with sound* — films play on tap rather than autoplaying. Same family of restraint as the WCAG pause pattern below. No stated reproduction restriction; a "© Design by Mide" credit in the header.
 
 ### Reference only — author has asked not to be rebuilt
 
@@ -304,5 +305,6 @@ Named so they're visible rather than discovered mid-build.
 - **Motion fundamentals — narrowed, not closed.** `60fps.design` shows what good motion looks like, frame by frame, from apps that shipped it; `transitions.dev` scores motion in a codebase and ships a skill file teaching the transition set. Between them you can recognise and audit good motion. Neither teaches easing curves, spring physics or timing from first principles.
 - **Typography as craft.** `better-typography` is a checklist, not an education. `sumukh.art` covers text *effects*, which is a different thing from typesetting.
 - **Hardware, entirely.** See the stub above.
+- **Brand and identity.** `midejohnson.xyz` is one designer's portfolio, not a resource. Nothing here covers logo systems, packaging, type as a brand voice, or how an identity carries across a site, a deck and a physical object — all of which sit upstream of interface work and decide what it looks like.
 - **Original imagery.** Partly addressed by `vane-gpt-image-skills`, but generation happens outside this workflow.
 - **Original 3D geometry — closed.** CadQuery authors parametric geometry from Python with no GPU and no generator; assimp converts it to something the web can load.
