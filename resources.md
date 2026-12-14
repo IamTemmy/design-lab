@@ -112,9 +112,10 @@ Raid these for a specific effect mid-build.
 
 ### React component libraries — pick one or two, don't collect them
 
-These overlap heavily. All are React + Tailwind, all install through the shadcn CLI, and **all of
-them now ship an MCP server or an agent skill** — the category has reorganised itself around agent
-consumption. Nearly all are freemium: an MIT core with a paid Pro tier around $200–250.
+These overlap heavily. All are React + Tailwind and all install through the shadcn CLI. Most now
+ship an MCP server or an agent skill — the category has largely reorganised itself around agent
+consumption, though Prestige UI is a working counterexample. Nearly all are freemium: a free or
+MIT core with a paid tier, usually $200–250, occasionally much less.
 
 Collecting eight of these is noise. Knowing one well beats browsing all of them.
 
@@ -125,12 +126,15 @@ Collecting eight of these is noise. Knowing one well beats browsing all of them.
 | [affectui.com](https://www.affectui.com/) | AI-product and SaaS specific: Agent Tree, Approval Card, Agent Graph, Agent Inbox, KPI Board. 291 items. One `.tsx` per component with styles inline — no Tailwind or animation dependency. | 75 items, MIT | Pro from $249 one-time |
 | [boardui.com](https://www.boardui.com/) | Dashboards and agentic interfaces. 105 components including 19 chart types, 400+ design tokens, 18 Pro templates. React 19.2, Tailwind v4, React Aria, TanStack Table. | MIT core, public repo | €149 / €199 lifetime / €349 for 5 devs |
 | [originkit.dev](https://www.originkit.dev/) | Animated web components, also usable in Framer. | Free — **licence not stated on the site** | — |
+| [prestigeui.com](https://prestigeui.com/) | **Block-heavy, and the cheapest here.** 86 components but 157 full-page blocks — built for shipping landing pages, not composing app UI. React 19, Tailwind v4, Motion, TypeScript, lucide-react; sits alongside shadcn/ui and borrows its design tokens. No runtime package. **No MCP server or agent skill** — the exception to the pattern above. | 48 components, no account | $79 one-time (listed down from $99); Pro blocks as source, templates, lifetime updates, commercial and client use. No refunds. **Licence only at /terms, not summarised** |
 | [21st.dev](https://21st.dev/) | Marketplace scale rather than a curated set: ~12,000 components, 510 templates, 1,064 themes, **426 shaders**, 29,000 icons. Copy-prompt button per component for pasting into an agent. | Browse everything; 2 copies/day | From $6/mo billed yearly |
 
-> Two caveats. **21st.dev doesn't state a library-wide licence** — it says code lands in your repo
-> "as source you own," which is not the same thing; read the terms before depending on it. Its 426
-> shaders are tempting against the shader gap, but unverified licensing makes that a poor place to
-> source from. Same for originkit, which is free but silent on terms.
+> Licence caveats, now the common failure of this category. **21st.dev doesn't state a library-wide
+> licence** — it says code lands in your repo "as source you own," which is not the same thing; read
+> the terms before depending on it. Its 426 shaders are tempting against the shader gap, but
+> unverified licensing makes that a poor place to source from. **originkit** is free and silent on
+> terms. **Prestige UI** points at a terms page without summarising it. Three of six don't tell you
+> plainly what you may do with the code — check before building on any of them.
 
 - **[horizonx.so](https://horizonx.so/)** — not a component library: an **asset** subscription. UI kits and templates, but also textures, shaders, cursors, device mockups, 3D environments, game assets, icons, sounds and 3D models. MCP server, Figma plugin, desktop app. $24.99 / $39.99 / $99.99 a month with download caps, commercial licence included; open-source packs keep their original licence. The only subscription in the brain box — judge it against what a month actually produces.
 - **[threeui.com](https://threeui.com)** — Meng To's Three.js / WebGL library, and the best shader material here. Forked to [IamTemmy/threeui](https://github.com/IamTemmy/threeui); upstream is [MengTo/threeui](https://github.com/MengTo/threeui). MIT, 142 MB checked out (mostly assets).
