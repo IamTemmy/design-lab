@@ -56,6 +56,7 @@ Where to go when there's no question yet, or the question needs sharpening.
 | Source | What it's good for |
 |---|---|
 | [mesh3d.gallery](https://mesh3d.gallery) | The sharpest filter for web 3D. ~382 hand-reviewed Three.js / WebGL sites, tagged by stack (R3F, GSAP, Babylon) and technique. Separate **Experiments** section for shader studies and particle systems. Blog carries technique breakdowns and creator interviews. |
+| [cta.gallery](https://cta.gallery) | Single-element gallery: calls to action only. Free, by Salim Lunat. Narrow by design and useful for it — the CTA is the element most often left as a default button, and a gallery of nothing else forces you to look at it as a design problem. |
 | [inspora.design](https://inspora.design) | Curated visual design feed — dashboards, components, widgets, illustration. Filters for Web, Branding, Product, Motion, 3D, Print. Broader and flatter than mesh3d. |
 | [recent.design](https://recent.design) | Similar feed, plus dedicated galleries for launch videos, OG images, app icons, app store screenshots. Also runs a design job board. |
 | Awwwards [3D](https://www.awwwards.com/websites/3d/) · [WebGL](https://www.awwwards.com/websites/webgl/) · [Experimental](https://www.awwwards.com/websites/experimental/) | Go straight to these category pages, not the homepage. The general feed is mostly agency marketing sites. |
@@ -182,6 +183,11 @@ eleventh, though the argument above is that you don't need it. *Description is s
 site itself hasn't been read directly from here.*
 
 - **[horizonx.so](https://horizonx.so/)** — not a component library: an **asset** subscription. UI kits and templates, but also textures, shaders, cursors, device mockups, 3D environments, game assets, icons, sounds and 3D models. MCP server, Figma plugin, desktop app. $24.99 / $39.99 / $99.99 a month with download caps, commercial licence included; open-source packs keep their original licence. The only subscription in the brain box — judge it against what a month actually produces.
+- **[Paper Shaders](https://shaders.paper.design)** ([paper-design/shaders](https://github.com/paper-design/shaders)) — **the clean answer to the shader gap.** 30 zero-dependency canvas shaders — mesh gradient, Perlin noise, Voronoi, dithering, metaballs, warp, water, dot orbit, fluted glass — each as a React component from `@paper-design/shaders-react` *or* as a raw fragment-shader string from `@paper-design/shaders` for vanilla use via `ShaderMount`. ~488 stars. The raw-GLSL export is the part that matters: readable fragment shaders you can take apart, not a black-box component.
+
+  **Read the licence history before using it.** Sources disagree, so here is what's actually true: it shipped under **PolyForm Shield** (which bars use in anything competing with Paper), and the changelog records the licence changing to **Apache 2.0** at v0.0.77. Third parties downstream confirm Apache 2.0. But **the official docs site still states PolyForm Shield** and names the non-compete — stale text that will mislead anyone who reads docs rather than the repo. Trust the repo's LICENSE file, and re-check it before shipping; the README's Apache statement carries its own caveat about redistributing the code as part of another shader library. Also: pin the version. They ship breaking changes under `0.0.x`.
+
+  This is also what makes 21st.dev's shaders traceable — its shader builder generates from Paper Shaders under Apache 2.0, so those specific ones have a licence even though 21st.dev states none library-wide.
 - **[threeui.com](https://threeui.com)** — Meng To's Three.js / WebGL library, and the best shader material here. Forked to [IamTemmy/threeui](https://github.com/IamTemmy/threeui); upstream is [MengTo/threeui](https://github.com/MengTo/threeui). MIT, 142 MB checked out (mostly assets).
 
   **Where the useful part lives.** `src/components/` is the catalog site's own UI — ignore it. The library is `src/shaders/`: 47 effect directories, each typically a renderer, a shader file, and a thin React wrapper. The GLSL is hand-written and commented with intent, not minified or generated — `crt/crtShaders.ts` is 115 readable lines annotating what each analogue artefact imitates. Shader source written by someone who could explain it.
@@ -333,7 +339,7 @@ Recorded with the reason so they don't get re-litigated.
 | Link | Why parked |
 |---|---|
 | [mint.studioeightlab.com](https://mint.studioeightlab.com/) | Not a design resource at all — an NFT mint page for 721 onchain "BitSeed" pixel characters on Ethereum, 0.005 ETH each, two per wallet. Filed here only so it doesn't get re-checked. |
-| [scrolltide.co](https://www.scrolltide.co) | $299 lifetime. [182 templates](https://www.scrolltide.co/templates) — hero sections, landing pages, 3D sites — each delivered as a *prompt* to paste into an AI builder rather than as source. **8 are free:** Otis, SELENE, NAÏADE, Glacier, Fluxora, Visor, Monsoon, Aurora. Previews are worth browsing for ideas; the prompts teach nothing. The free skill under *Understanding how it was built* carries the readable source, which is the half that does. |
+| [scrolltide.co](https://www.scrolltide.co) | $299 lifetime. [182 templates](https://www.scrolltide.co/templates) — hero sections, landing pages, 3D sites — each delivered as a *prompt* to paste into an AI builder rather than as source. **8 are free:** Otis, SELENE, NAÏADE, Glacier, Fluxora, Visor, Monsoon, Aurora. Previews are worth browsing for ideas; the prompts teach nothing. The free skill under *Understanding how it was built* carries the readable source, which is the half that does. Two further sections sit behind the same purchase: [/components](https://www.scrolltide.co/components) (animated UI components with prompts and source) and [/shaders](https://www.scrolltide.co/shaders) (270+ animated shader backgrounds). Threads promoting these list them alongside free sites without mentioning the $299 — for shaders, Paper Shaders above is free, Apache-2.0 and ships raw GLSL. |
 
 ## Unresolved
 
@@ -342,6 +348,7 @@ Filed but never read, so nothing here is vouched for.
 **Couldn't be verified** — searched for and not found. Send a working URL if they matter.
 
 - `recordmee.com` — listed in a thread as "600+ 3D landing page references." Nothing matching surfaced.
+- `snapblocks.site` — listed as "UI blocks and scroll animation inspiration." Nothing matching surfaced.
 - `skill.lounchpad.com` — listed as "Exclusive Skills: design-focused skills to improve what your AI coding agent builds." Not found; the spelling may be off.
 
 **X posts** — X blocks fetching, so no content was ever captured. Recoverable only by
@@ -357,7 +364,7 @@ screenshotting them.
 
 Named so they're visible rather than discovered mid-build.
 
-- **Shader and motion fundamentals.** Still no source here that teaches GLSL, WebGL or easing from the ground up. ThreeUI Community narrows it — readable, MIT, procedurally generated Three.js and shader source — but reading finished components is not the same as learning the underlying library.
+- **Shader fundamentals — narrowed twice, still open.** ThreeUI gives hand-commented GLSL that explains its intent; Paper Shaders adds 30 raw fragment shaders under Apache 2.0 that you can take apart and modify. Between them there is now plenty of *readable, legally usable* shader source — which was the missing piece. What's still absent is anything that teaches GLSL from the ground up: coordinate spaces, noise functions, signed distance fields, why a shader is structured the way it is. Reading good shaders is not the same as being able to write one from nothing.
 - **Motion fundamentals — narrowed, not closed.** `60fps.design` shows what good motion looks like, frame by frame, from apps that shipped it; `transitions.dev` scores motion in a codebase and ships a skill file teaching the transition set. Between them you can recognise and audit good motion. Neither teaches easing curves, spring physics or timing from first principles.
 - **Typography as craft.** `better-typography` is a checklist, not an education. `sumukh.art` covers text *effects*, which is a different thing from typesetting.
 - **Hardware, entirely.** See the stub above.
