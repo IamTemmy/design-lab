@@ -15,11 +15,30 @@ rather than by what they are.
 Everything ever filed here is recorded somewhere, including what didn't earn a place — see
 **Parked**, with the reason, so nothing gets re-litigated.
 
+## For agents
+
+Point an agent at this file with its raw URL:
+
+```
+https://raw.githubusercontent.com/IamTemmy/design-lab/main/resources.md
+```
+
+Or in plain words to any agent that can fetch: *"Read
+https://raw.githubusercontent.com/IamTemmy/design-lab/main/resources.md and work from it."*
+
+It is deliberately **one file, ~35 KB**, so it fits in a single fetch with no crawling. Split by
+domain only when a domain outgrows the page.
+
+**What an agent should take from it.** Pick from what is already here before inventing an
+approach. Honour the licence notes and the stated restrictions — several entries are free to read
+and not free to ship, and at least one author has asked not to be rebuilt. Where an entry names a
+catch (a GPU requirement, a non-commercial dependency, unstated terms), treat the catch as part of
+the entry, not a footnote. The **gaps** section at the bottom says what this file does *not* cover;
+when the task lands there, say so rather than reaching for the nearest adjacent thing.
+
 ## How to use it
 
 - **Starting a project:** skim the domain that fits, then the stage you're at.
-- **Handing it to an agent:** give it this file's raw URL. It's one file on purpose — readable in a
-  single fetch. Split by domain only when a domain outgrows the page.
 - **Adding to it:** an entry earns its place by being usable, not by being impressive. Record the
   licence, the hardware requirement and the catch, because those are what decide whether it's
   reachable on the day.
@@ -98,6 +117,7 @@ Palette, type, layout — before writing code.
 - **[ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)** — raid the data, skip the generator. 194 colour palettes, 74 font pairings, 80 catalogued UI styles, 141 UX guidelines. A lookup table when a direction needs grounding.
 - **[Construct Design](https://www.tobiadonadon.com/projects/construct/design)** — 417 hand-made designs (256 React components, 102 heroes, 59 app screens). Browsing is free; code is €15/mo. Treat the free browse as a reference library.
 - **[budarina.design/prompts](https://budarina.design/prompts)** — curated prompt library for generating visual assets.
+- **[Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill)** — a free Claude Code plugin marketplace from MotionSites, ~2k stars, carrying one plugin: `motionsites-web-builder`, aimed at cinematic landing pages and hero sections "instead of average AI layouts." Install with `/plugin marketplace add Motionsites-AI/claude-skill` inside Claude Code, then `/plugin`. Same family as the anti-slop tools further down, but it builds rather than checks.
 - **[VaneAi888/vane-gpt-image-skills](https://github.com/VaneAi888/vane-gpt-image-skills)** — structured image-generation recipes: cinematic poster design (36 layouts), photo-to-sticker-pack, book-to-poster. Runs wherever image generation is available. For when a build needs original imagery rather than borrowed references.
 
 ## Technique sources
@@ -112,15 +132,26 @@ Raid these for a specific effect mid-build.
 
 ### React component libraries — pick one or two, don't collect them
 
-These overlap heavily. All are React + Tailwind and all install through the shadcn CLI. Most now
-ship an MCP server or an agent skill — the category has largely reorganised itself around agent
-consumption, though Prestige UI is a working counterexample. Nearly all are freemium: a free or
-MIT core with a paid tier, usually $200–250, occasionally much less.
+**[shadcn/ui](https://ui.shadcn.com)** is the substrate under almost all of them — not a library
+you install but a CLI that copies component source into your repo, so you own and edit it. Every
+entry below installs through `npx shadcn add`. Learn this one; the rest are registries that ride on it.
 
-Collecting eight of these is noise. Knowing one well beats browsing all of them.
+The ten below overlap heavily. All are React + Tailwind. Most now ship an MCP server or an agent
+skill — the category has largely reorganised itself around agent consumption, though Prestige UI
+is a working counterexample. Nearly all are freemium: a free or MIT core with a paid tier, usually
+$200–250, occasionally much less.
+
+**Collecting ten of these is noise.** Only three genuinely differ in kind: **React Bits** for
+breadth and its standalone tools, **bencho.dev** for organising by gesture instead of by
+component, and **Cult UI** for its AI-agent interface patterns. The rest are variations on
+animated React components; knowing one well beats browsing all of them.
 
 | Library | Focus | Free tier | Paid |
 |---|---|---|---|
+| [reactbits.dev](https://reactbits.dev) | **The biggest, and the one with tools attached.** 165+ animated components for text, backgrounds and UI, each in four variants (JS/TS × CSS/Tailwind), ~18.7k stars. Ships three standalone tools: **Background Studio** (customise animated backgrounds, export as video, image or code), **Shape Magic** (inner rounded corners between shapes, export SVG or clip-path) and **Texture Lab** (20+ effects — noise, dithering, ASCII — on images and video). Vue port at vue-bits.dev. | All of it | — |
+| [motion-primitives.com](https://motion-primitives.com) | By Julien Thibeaut (ibelick). ~34–67 animated React components on motion.dev + Tailwind — text effects, transitions, micro-interactions. Deliberately small primitives that compose into existing interfaces without importing layout opinions. Own CLI *or* shadcn. | MIT | Motion-Primitives Pro exists |
+| [cult-ui.com](https://www.cult-ui.com) | **The one with AI-agent patterns.** ~157 items, thousands of stars. Beyond animated components it ships 92+ AI agent patterns — multi-step tool use, routing to specialised agents, task assignment with deliverable tracking — built on the AI SDK. Explicitly "an extension of the shadcn/ui ecosystem for motion-rich, niche components," not an npm library. | MIT | pro.cult-ui.com for blocks and templates |
+| [animate-ui.com](https://animate-ui.com) | Animated versions of Radix/shadcn primitives plus text effects and background transitions. React, TypeScript, Tailwind, Motion. ~2k stars. **Its own README says it is in Beta — components may carry bugs and change regularly.** | MIT | — |
 | [beui.dev](https://beui.dev/) | Broadest, and the best free default. 237 React + 89 React Native components, charts, micro-interactions, sounds. Framer Motion + Tailwind; RN side uses Reanimated and Gesture Handler. | MIT, substantial | Pro ~$199–249 lifetime |
 | [bencho.dev](https://bencho.dev/) | 100+ interaction blocks — Radar, Dice, Genie effect, Flap board, Swipe deck — **tagged by gesture** (drag, hover, press, swipe, slide) rather than by component type. That taxonomy is the real value: it's a way of thinking about interaction, not just a catalogue. | Unclear from the site | Has pricing + sponsor pages |
 | [affectui.com](https://www.affectui.com/) | AI-product and SaaS specific: Agent Tree, Approval Card, Agent Graph, Agent Inbox, KPI Board. 291 items. One `.tsx` per component with styles inline — no Tailwind or animation dependency. | 75 items, MIT | Pro from $249 one-time |
@@ -129,12 +160,26 @@ Collecting eight of these is noise. Knowing one well beats browsing all of them.
 | [prestigeui.com](https://prestigeui.com/) | **Block-heavy, and the cheapest here.** 86 components but 157 full-page blocks — built for shipping landing pages, not composing app UI. React 19, Tailwind v4, Motion, TypeScript, lucide-react; sits alongside shadcn/ui and borrows its design tokens. No runtime package. **No MCP server or agent skill** — the exception to the pattern above. | 48 components, no account | $79 one-time (listed down from $99); Pro blocks as source, templates, lifetime updates, commercial and client use. No refunds. **Licence only at /terms, not summarised** |
 | [21st.dev](https://21st.dev/) | Marketplace scale rather than a curated set: ~12,000 components, 510 templates, 1,064 themes, **426 shaders**, 29,000 icons. Copy-prompt button per component for pasting into an agent. | Browse everything; 2 copies/day | From $6/mo billed yearly |
 
-> Licence caveats, now the common failure of this category. **21st.dev doesn't state a library-wide
-> licence** — it says code lands in your repo "as source you own," which is not the same thing; read
-> the terms before depending on it. Its 426 shaders are tempting against the shader gap, but
-> unverified licensing makes that a poor place to source from. **originkit** is free and silent on
-> terms. **Prestige UI** points at a terms page without summarising it. Three of six don't tell you
-> plainly what you may do with the code — check before building on any of them.
+> **Licence caveats — the common failure of this category.**
+>
+> **React Bits is MIT *plus the Commons Clause*.** That is not plain MIT: Commons Clause removes
+> the right to sell the software itself. Fine for a site you build; a problem if the components
+> end up inside something you charge for. The only entry here with that restriction, and the
+> easiest to miss because the badge says MIT.
+>
+> **21st.dev doesn't state a library-wide licence** — it says code lands in your repo "as source
+> you own," which is not the same thing. Its 426 shaders are tempting against the shader gap, but
+> unverified terms make that a poor place to source from. **originkit** is free and silent on
+> terms. **Prestige UI** points at a terms page without summarising it.
+>
+> Four of ten don't tell you plainly what you may do with the code. Check before building on any
+> of them.
+
+**If you want more of these rather than fewer:** [libraries.dev](https://libraries.dev) indexes UI
+effect libraries and ML models for React and agent-driven interfaces, with playgrounds to preview
+and tune an effect before taking it. A directory rather than a library — useful for finding the
+eleventh, though the argument above is that you don't need it. *Description is secondhand; the
+site itself hasn't been read directly from here.*
 
 - **[horizonx.so](https://horizonx.so/)** — not a component library: an **asset** subscription. UI kits and templates, but also textures, shaders, cursors, device mockups, 3D environments, game assets, icons, sounds and 3D models. MCP server, Figma plugin, desktop app. $24.99 / $39.99 / $99.99 a month with download caps, commercial licence included; open-source packs keep their original licence. The only subscription in the brain box — judge it against what a month actually produces.
 - **[threeui.com](https://threeui.com)** — Meng To's Three.js / WebGL library, and the best shader material here. Forked to [IamTemmy/threeui](https://github.com/IamTemmy/threeui); upstream is [MengTo/threeui](https://github.com/MengTo/threeui). MIT, 142 MB checked out (mostly assets).
@@ -292,8 +337,15 @@ Recorded with the reason so they don't get re-litigated.
 
 ## Unresolved
 
-Filed but never read. X blocks fetching, so no content was ever captured. Recoverable only by
-screenshotting the posts.
+Filed but never read, so nothing here is vouched for.
+
+**Couldn't be verified** — searched for and not found. Send a working URL if they matter.
+
+- `recordmee.com` — listed in a thread as "600+ 3D landing page references." Nothing matching surfaced.
+- `skill.lounchpad.com` — listed as "Exclusive Skills: design-focused skills to improve what your AI coding agent builds." Not found; the spelling may be off.
+
+**X posts** — X blocks fetching, so no content was ever captured. Recoverable only by
+screenshotting them.
 
 - `x.com/monokern/status/2071257133614584186`
 - `x.com/monokern/status/2071246711222055363` — article-style post on building a portfolio site with an AI coding agent; the headline surfaced via search, the thread never did
