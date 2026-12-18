@@ -134,6 +134,44 @@ Raid these for a specific effect mid-build.
   [sv-efferd](https://sv-efferd.pages.dev) (60+ marketing blocks)
 - **[rareui.com](https://rareui.com)** — free and open source. 31+ animated React components on Tailwind + Motion, one file each, installable individually via the shadcn CLI. The React/Motion counterpart to the Svelte sets above.
 
+### Animation engines and renderers — what each is actually for
+
+Fourteen repos arrived as one list. Undifferentiated, that's noise; they do genuinely different jobs, so here they are by job. **All MIT unless noted.**
+
+**Tweening and easing — the layer the motion gap is about**
+
+- **[franciscop/ola](https://github.com/franciscop/ola)** — **start here, and not because it's the biggest.** It solves the one problem the rest don't: interruption. Its own framing is that other libraries "don't move smoothly when there's an update while the previous transition is still ongoing," and Ola makes sure there are no harsh corners. That is *the* failure in interactive UI — a hover re-triggered mid-transition, a value updated while it's still travelling — and everything else here handles it badly or not at all. Driven by equations rather than frame stepping, so it computes a value only when read. ~1.8k stars, MIT, tiny. Last pushed 2021: finished, not abandoned, for a library this small.
+- **[jeremyckahn/shifty](https://github.com/jeremyckahn/shifty)** — a TypeScript tweening engine built to be wrapped by higher-level tools rather than used directly. ~1.5k stars, 14 years old, MIT. The reason it's here: it takes **custom easing formulas**, so it's a place to write an easing curve by hand and watch what it does. Powers GDevelop and ProgressBar.js.
+- **[juliangarnier/anime](https://github.com/juliangarnier/anime)** — the general-purpose one, ~62.6k stars, MIT, actively developed. V4 is modular ES modules, and ships easings, cubic-bezier, spring, scroll, draggable and splitText as separate imports. Note the history: **V4 was sponsor-only early access for a period** before going public — it's MIT on npm now, but that's the shape of the funding model.
+- **[CreateJS/TweenJS](https://github.com/CreateJS/TweenJS)** — part of the older CreateJS suite (EaselJS for graphics, TweenJS for motion, PreloadJS for assets, **SoundJS for audio**). Honest read: this is for codebases already on CreateJS that want low-level control and are comfortable with older API patterns. **But SoundJS is worth a look against the interface-sound gap below** — it's the one audio library that arrived in this batch, even sideways.
+
+Between ola, shifty and anime v4 there is now enough material to *study* easing and spring behaviour by writing curves and watching them. Still not a teacher — the gap below stands, narrowed.
+
+**2D canvas renderers**
+
+- **[konvajs/konva](https://github.com/konvajs/konva)** — ~13.6k stars. Its differentiator, per its own author (who says plainly he's biased): **official bindings for React, Vue, Svelte and Angular — no other canvas library has all four** — plus multi-layer rendering where each layer is its own canvas. Built for interactive applications: design editors, annotation tools, diagrams, dashboards.
+- **[jonobr1/two.js](https://github.com/jonobr1/two.js)** — ~8.5k stars. Its differentiator is being **render-agnostic**: the same API draws to canvas, SVG *or* WebGL. Useful when the output target isn't settled, or when the same scene needs to be both an interactive canvas and an exportable SVG.
+
+**3D as HTML**
+
+- **[lume/lume](https://github.com/lume/lume)** — 3D scenes written as custom HTML elements (`<lume-box>`, `<lume-gltf-model>`), three.js rendering underneath, Solid.js for reactivity, mixing real `<button>` elements into a lit 3D scene so they take lighting and cast shadows. Genuinely novel idea. **The caveat is blunt: started 2014 and still working towards 1.0**, and its own docs note animations run through Tween.js because Lume doesn't have its own. Interesting, not dependable.
+
+**Programmatic video**
+
+- **[motion-canvas/motion-canvas](https://github.com/motion-canvas/motion-canvas)** — ~15.2k stars. Two things: a TypeScript library using **generators** to program animation, plus an editor with real-time preview. Often described as "manim but TypeScript." **Check its health before committing** — last push was February 2025, and the community has openly asked whether it's abandoned, noting its domain stopped resolving. **[redotvideo/revideo](https://github.com/redotvideo/revideo)** is an active fork extending it with audio editing.
+- **[ManimCommunity/manim](https://github.com/ManimCommunity/manim)** — Python, ~27k stars, the community fork of 3Blue1Brown's engine, recommended over the original for active maintenance and documentation. **Double-licensed MIT** — one copyright 3blue1brown LLC, one the Manim Community. **The install trap is explicit and worth repeating: the two manims are not interchangeable.** Its own README warns that using these instructions for `3b1b/manim`, or that repo's for this one, will cause problems. Needs LaTeX, ffmpeg and cairo.
+- **[remotion-dev/skills](https://github.com/remotion-dev/skills)** — agent skills for Remotion: captioning, scaffolding with `create-video`, Studio interactivity, map animation with Mapbox/MapLibre/MapTiler/CesiumJS. **Remotion's licence is the thing to watch and it's mixed inside one project** — its own docs state bolded APIs are under the Remotion licence requiring a company purchase, unbolded ones MIT. Remotion's own comparison page concedes the distinction: it is source-available requiring a company licence, "while Motion Canvas is truly open source software."
+- **[motiondivision/motion](https://github.com/motiondivision/motion)** — the library formerly known as Framer Motion, now its own org, covering JavaScript, React and Vue, with a paid Motion+ tier.
+
+**Export**
+
+- **[mattdesl/gifenc](https://github.com/mattdesl/gifenc)** — fast pure-JS GIF encoder, browser and Node, MIT. Lower level than GIF.js but **often more than twice as fast** at similar visual quality. The practical use here: turning a canvas study into a GIF for a writeup without a video pipeline.
+
+**Not verified**
+
+- `airbnb/lottie-web` — the runtime for After Effects animation exported as JSON. Well known, but its licence and current state weren't independently checked in this pass; verify before depending on it.
+- `flohoeller/aff…` — item 1 in the thread, truncated. **No GitHub account by that name could be found**; the spelling is probably wrong. Send the full URL if it matters.
+
 ### React component libraries — pick one or two, don't collect them
 
 **[shadcn/ui](https://ui.shadcn.com)** is the substrate under almost all of them — not a library
@@ -368,10 +406,10 @@ screenshotting them.
 Named so they're visible rather than discovered mid-build.
 
 - **Shader fundamentals — narrowed twice, still open.** ThreeUI gives hand-commented GLSL that explains its intent; Paper Shaders adds 30 raw fragment shaders under Apache 2.0 that you can take apart and modify. Between them there is now plenty of *readable, legally usable* shader source — which was the missing piece. What's still absent is anything that teaches GLSL from the ground up: coordinate spaces, noise functions, signed distance fields, why a shader is structured the way it is. Reading good shaders is not the same as being able to write one from nothing.
-- **Motion fundamentals — narrowed, not closed.** `60fps.design` shows what good motion looks like, frame by frame, from apps that shipped it; `transitions.dev` scores motion in a codebase and ships a skill file teaching the transition set. Between them you can recognise and audit good motion. Neither teaches easing curves, spring physics or timing from first principles.
+- **Motion fundamentals — narrowed, not closed.** `60fps.design` shows what good motion looks like, frame by frame, from apps that shipped it; `transitions.dev` scores motion in a codebase and ships a skill file teaching the transition set. Between them you can recognise and audit good motion. Neither teaches easing curves, spring physics or timing from first principles. The animation-engine batch narrows it again without closing it: `shifty` accepts hand-written easing formulas and anime v4 exposes easings, cubic-bezier and spring as separate imports, so the curves are now *inspectable and editable* rather than just consumable. Studying them beats reading about them — but no entry here explains why a given curve feels right.
 - **Typography as craft.** `better-typography` is a checklist, not an education. `sumukh.art` covers text *effects*, which is a different thing from typesetting.
 - **Hardware, entirely.** See the stub above.
 - **Brand and identity.** `midejohnson.xyz` is one designer's portfolio, not a resource. Nothing here covers logo systems, packaging, type as a brand voice, or how an identity carries across a site, a deck and a physical object — all of which sit upstream of interface work and decide what it looks like.
-- **Interface sound, entirely.** Nothing in the brain box covers audio. Not how a control should sound when it engages, not how to source or make interface sounds, not when sound helps versus when it's an irritation, not the browser constraint that audio can't play before a user gesture. `adenekan.me` is the first entry to touch it at all — 45+ sounds alongside its components, from someone who also DJs and built a stem-splitting editor, so the pairing is deliberate rather than decorative. Sound is the obvious missing dimension in work that is otherwise entirely visual and motion-based: a detent dial that clicks silently is half the interaction. **Worth filling deliberately rather than by accident.**
+- **Interface sound, entirely.** Nothing in the brain box covers audio. Not how a control should sound when it engages, not how to source or make interface sounds, not when sound helps versus when it's an irritation, not the browser constraint that audio can't play before a user gesture. `adenekan.me` is the first entry to touch it at all — 45+ sounds alongside its components, from someone who also DJs and built a stem-splitting editor, so the pairing is deliberate rather than decorative. Sound is the obvious missing dimension in work that is otherwise entirely visual and motion-based: a detent dial that clicks silently is half the interaction. **Worth filling deliberately rather than by accident.** One thread to pull: the CreateJS suite above includes **SoundJS** alongside TweenJS, so a tween engine and an audio library that were designed to run together already exist in one place — dated, but the pairing is the thing.
 - **Original imagery.** Partly addressed by `vane-gpt-image-skills`, but generation happens outside this workflow.
 - **Original 3D geometry — closed.** CadQuery authors parametric geometry from Python with no GPU and no generator; assimp converts it to something the web can load.
