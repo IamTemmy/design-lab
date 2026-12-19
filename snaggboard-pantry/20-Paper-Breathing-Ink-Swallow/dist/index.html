@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Paper Breathing · Snaggboard</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%}body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 24% 4%,#6584a3,#395678 72%,#2e4866);color:#fff9e9;user-select:none;-webkit-user-select:none}
+canvas,body:before{position:fixed;inset:0;width:100%;height:100%;touch-action:none}body:before{content:"";background-image:var(--grain);opacity:.13}
+#page{cursor:grab}#page:active{cursor:grabbing}
+footer{position:fixed;bottom:max(4.8%,env(safe-area-inset-bottom));width:100%;display:flex;align-items:center;justify-content:center;height:44px;pointer-events:none}
+span{font:italic 17px Georgia,serif;letter-spacing:.025em;opacity:.9;transition:opacity .5s}
+button{position:absolute;right:4%;width:44px;height:44px;display:grid;place-items:center;pointer-events:auto;cursor:pointer;background:transparent;border:1px solid #fff5;border-radius:50%;color:inherit}
+button:hover{background:#fff2}button[aria-pressed=true] .off,button[aria-pressed=false] .on{display:none}
+@media(max-height:500px){footer{bottom:1%}span{font-size:14px}}
+</style>
+<canvas id="shadow"></canvas><canvas id="page" aria-label="Breathing paper. Hold the paper or the space bar to press it down." tabindex="0"></canvas>
+<footer><span>Press and hold the paper</span><button aria-label="Paper sound" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.5 9q3 3 0 6M18 6q6 6 0 12"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg></button></footer>
+<script src="paper.js"></script></html>

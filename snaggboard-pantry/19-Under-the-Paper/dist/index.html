@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Under the Paper · Snaggboard</title>
+<style>
+@font-face{font-family:pen;src:url(caveat.ttf)}
+*{margin:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{overflow:hidden;background:#224bc4}
+body:before,body:after{content:'';position:fixed;inset:0;pointer-events:none}
+body:before{background:linear-gradient(90deg,#e7f4ff11 1px,transparent 1px) center / var(--g) var(--g),linear-gradient(#e7f4ff11 1px,transparent 1px) center / var(--g) var(--g),radial-gradient(ellipse at 32% 14%,#3965da,#214dcc 52%,#1438a4 110%);--g:clamp(26px,4vmin,42px)}
+body{height:100dvh;display:grid;place-items:center;color:#fff8dd;font:16px mono}
+body{touch-action:none;cursor:crosshair;-webkit-touch-callout:none}
+body:after{background:var(--grain);opacity:.058}
+main{width:min(86vw,68dvh,680px);position:relative;transform:translateY(-3dvh)}
+section{position:relative;transform:rotate(-2.7deg);box-shadow:1px 2px 2px #07123252,6px 11px 14px -5px #061a5588,12px 25px 36px -9px #08154355;background:#f4efdf}
+section:after{content:'';position:absolute;inset:0;background:var(--grain);opacity:.068;mix-blend-mode:multiply}
+canvas{display:block;width:100%;height:auto}
+svg{position:absolute;width:9%;top:-2.4%;left:7%;transform:rotate(9deg);filter:drop-shadow(1px 2px 1px #2b1e1477);z-index:1}
+p{position:absolute;top:109%;width:100%;text-align:center;font:clamp(21px,3.2vmin,31px) pen;letter-spacing:.3px}
+@media(max-aspect-ratio:3/4){main{width:90vw}p{top:112%}}
+</style>
+<main><section><canvas width="480" height="552" role="button" tabindex="0" aria-label="Tap or drag to move a crease under the paper. Press Space to center it."></canvas>
+<svg viewBox="0 0 52 116" fill="none" aria-hidden="true"><defs><linearGradient id="wire" x2="1" y2="0.2"><stop stop-color="#ad3017"/><stop offset=".36" stop-color="#ff6935"/><stop offset=".82" stop-color="#ff4319"/><stop offset="1" stop-color="#b62709"/></linearGradient></defs><path d="M44 6V89C44 116 7 116 7 89V20C7 0 35 0 35 20V82C35 97 16 97 16 82V17" stroke="url(#wire)" stroke-width="6" stroke-linecap="round"/><path d="M43 6V89C43 114 6 114 6 89V20C6 1 34 1 34 20V82C34 95 15 95 15 82V17" stroke="#ffad7c" stroke-width="1.3"/></svg>
+</section><p>Tap or drag across the paper</p></main>
+<script src="under.js"></script></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Paper Water Absorption · Snaggboard</title>
+<style>
+body{margin:0;background:#546d65;color:#fff6db;overflow:hidden;user-select:none;-webkit-user-select:none}
+main{height:100dvh;display:grid;place-content:center;justify-items:center;gap:4vh}
+#sheet{width:min(87vw,60dvh);aspect-ratio:4/5;position:relative;transform:rotate(-1.8deg);box-shadow:1px 2px 3px #12242170,5px 13px 19px #11252055,15px 27px 55px #12251e30;touch-action:none;cursor:crosshair}
+canvas{width:100%;height:100%;position:absolute;inset:0}
+footer{display:flex;justify-content:space-between;align-items:center;width:min(91vw,65dvh)}
+button{background:none;border:1px solid #fff6db66;border-radius:50%;height:44px;width:44px;color:inherit;cursor:pointer;display:grid;place-items:center}
+button:hover{background:#fff1}#hint{font:italic clamp(16px,2.2vh,22px) Georgia;border:none;width:auto;border-radius:24px}
+svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5;fill:none;width:21px}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+</style>
+<main><div id=sheet role=img aria-label="A koi pond on textured paper. Touch the print to soak it and reveal its colors."><canvas id=dry></canvas><canvas id=wet></canvas></div>
+<footer><button id=reset aria-label="Dry the paper"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id=hint>Touch to add water</button><button id=sound aria-pressed=true aria-label="Water sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class=on d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class=off d="M17 10l5 5m0-5-5 5"/></svg></button></footer></main>
+<script src="water.js"></script></html>

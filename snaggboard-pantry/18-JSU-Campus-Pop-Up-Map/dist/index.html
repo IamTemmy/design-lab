@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Campus Pop-Up Map · Snaggboard</title>
+<style>
+@font-face{font-family:pen;src:url(caveat.ttf)}
+@font-face{font-family:mono;src:url(dm-mono.ttf)}
+@font-face{font-family:block;src:url(oswald.ttf)}
+*{margin:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{overflow:hidden;background:#224bc4}
+body:before,body:after{content:'';position:fixed;inset:0;pointer-events:none}
+body:before{background:linear-gradient(90deg,#e7f4ff11 1px,transparent 1px) center / var(--g) var(--g),linear-gradient(#e7f4ff11 1px,transparent 1px) center / var(--g) var(--g),radial-gradient(ellipse at 32% 14%,#3965da,#214dcc 52%,#1438a4 110%);--g:clamp(26px,4vmin,42px)}
+body{height:100dvh;display:grid;place-items:center;color:#fff8dd;font:16px mono}
+body:after{content:'';background:var(--grain);opacity:.069;z-index:4}
+canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:manipulation;cursor:pointer}
+button{border:none;background:none;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+header,footer{position:absolute;text-align:center;left:50%;transform:translateX(-50%);width:100%;pointer-events:none}
+header{top:6%;opacity:0;transition:opacity .25s}
+header b{font:clamp(30px,5vmin,52px) block;letter-spacing:-1px}
+p{font:clamp(22px,3.4vmin,32px) pen}
+footer{bottom:7%}
+button,article{pointer-events:auto}
+#fold{font:clamp(21px,3.2vmin,30px) pen}
+.open #fold{margin-top:16px;font:14px mono;border-bottom:1px dashed;padding:3px 0}
+article{display:none;position:relative;margin:auto;width:min(92%,460px);background:#fff4d7;color:#18274c;box-shadow:0 6px 13px #00185055;text-align:left;align-items:center;justify-content:space-between;padding:13px 0;transform:rotate(-1deg)}
+article button{font:30px mono;width:13%;height:52px;color:#183ea0}
+article div{width:74%;border-inline:1px dashed #17397560;padding:0 4%;box-sizing:border-box}
+article strong{display:block;font:clamp(20px,3vmin,26px) block}
+small{font:clamp(11px,1.75vmin,14px) mono;color:#983623}
+.open header{opacity:1}.open article{display:flex}
+@media(max-height:650px){header{top:2%}header b{font-size:23px}header p{display:none}footer{bottom:3%}article{padding:3px 0}.open #fold{margin-top:5px}}
+@media(max-height:480px){.open footer{display:flex;align-items:center;justify-content:center;gap:16px}.open article{margin:0;width:55%}.open #fold{margin:0}}
+.open canvas{touch-action:none;cursor:grab}.open canvas:active{cursor:grabbing}header{display:none;top:0;padding:12px 0;align-items:center;justify-content:space-between;background:#193eafed;box-shadow:0 2px 8px #14276126}.open header{display:flex}header b{font:clamp(18px,3vw,29px) block;padding-left:3vw;letter-spacing:0}nav{pointer-events:auto;margin-right:3vw;display:flex;background:#fff5de;color:#183773;border-radius:6px;align-items:center}nav button{height:40px;font:22px mono;min-width:39px}nav button:nth-child(2){font-size:13px;border-inline:1px dashed #19337577}.open footer{bottom:2%}.open #fold{background:#16359c;border:1px solid #ffffff77;padding:7px 15px;border-radius:24px;margin-top:10px}article{padding:8px 0}small{font-size:12px}article strong{font-size:21px;line-height:1.3} @media(max-width:560px){header b{font-size:17px}nav button{min-width:32px}nav button:nth-child(2){font-size:12px}article strong{font-size:19px}}@media(max-height:500px){header{padding:4px 0}article{padding:1px 0}.open #fold{margin:0}}
+</style>
+<canvas aria-label="Foldout campus map with Jackson State University landmarks"></canvas>
+<header><b>JACKSON STATE UNIVERSITY</b><nav><button aria-label="Zoom out">−</button><button>Fit map</button><button aria-label="Zoom in">+</button></nav></header>
+<footer><article aria-live="polite"><button aria-label="Previous stop">‹</button><div><small></small><strong></strong></div><button aria-label="Next stop">›</button></article>
+<button id="fold">Tap to unfold ↗</button></footer>
+<script src="map.js"></script></html>

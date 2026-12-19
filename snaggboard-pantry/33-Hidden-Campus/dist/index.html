@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hidden Campus · Snaggboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071126;color:#fff1c8;font-family:Georgia,serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+main{position:relative;height:100dvh;overflow:hidden;isolation:isolate;touch-action:none}
+#view{position:absolute;inset:0;outline:none;cursor:crosshair}
+#scene{position:absolute;transform-origin:0 0;will-change:transform}
+img,.night,#glow,canvas{pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+.night{background:#102650;mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 18%,#0001 48%,#0005 69%,#000c 92%,black 116%)}
+.night img{filter:grayscale(1) contrast(1.05);mix-blend-mode:luminosity;opacity:.46}
+#glow{background:radial-gradient(circle var(--r) at var(--x) var(--y),#ffb34826, #ffbc5414 53%,transparent 105%);mix-blend-mode:screen}
+main:after{content:'';position:absolute;inset:0;background:linear-gradient(#040d22db,transparent 27%,transparent 69%,#040c20e8 98%);pointer-events:none}
+header,footer{position:absolute;left:0;right:0;text-align:center;z-index:2;pointer-events:none;text-shadow:0 2px 9px #031328}
+header{top:max(5vh,env(safe-area-inset-top))}
+small,b{font:600 10px/1.4 system-ui;letter-spacing:.25em;text-transform:uppercase;color:#f6cf81}
+h1{font:normal clamp(36px,6.2vmin,78px)/1 Georgia;letter-spacing:-.049em;margin:8px auto}
+footer{bottom:max(4vh,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:14px}
+#note{font-size:clamp(17px,2.3vmin,24px);line-height:1.35;max-width:92vw}
+#note b{display:block;margin-bottom:5px}
+nav{display:flex;align-items:center;gap:14px;pointer-events:auto}
+button{display:grid;place-items:center;width:44px;height:44px;background:#07122775;border:1px solid #fbe1ab55;color:inherit;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:hover,button:focus-visible{background:#31405c}
+svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] .muted,[aria-pressed=false] .audio{display:none}
+#stars{display:flex;gap:0}
+#stars button{width:38px;border:none;background:none;font:24px Georgia;color:#fcdf9966;transition:.4s}
+#stars button.found{color:#ffcf68;text-shadow:0 0 14px #ffb13e;transform:scale(1.15)}
+#stars button:hover{color:white}
+@media(max-aspect-ratio:4/5){main:after{background:linear-gradient(#071126 8%,transparent 30%,transparent 68%,#071126 91%)}header{top:6vh}}
+@media(max-height:500px){header{top:2vh}small{display:none}footer{bottom:2vh;gap:2px}h1{font-size:28px}}
+</style>
+<main>
+<div id="view" tabindex="0" role="application" aria-label="Explore the campus with the light. Move your finger, mouse or arrow keys, or choose a star.">
+<div id="scene"><img src="night.png" alt="Layered paper campus with a clock tower, outdoor stage and café at night" draggable="false"><div class="night"><img src="night.png" alt=""></div><div id="glow"></div></div>
+<canvas id="fx"></canvas></div>
+<header><small>Snaggboard &nbsp; ✦ &nbsp; After dark</small><h1>Hidden <i>Campus</i></h1></header>
+<footer><div id="note" aria-live="polite"></div>
+<nav>
+<button id="again" aria-label="Start over"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+<div id="stars"></div>
+<button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="audio" d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class="muted" d="M17 10l5 5m0-5-5 5"/></svg></button>
+</nav></footer></main>
+<script src="light.js"></script></html>

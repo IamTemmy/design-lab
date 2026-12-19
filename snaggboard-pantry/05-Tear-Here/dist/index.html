@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tear Here · Snaggboard</title>
+<style>
+@font-face{font-family:pen;src:url(caveat.ttf)}
+@font-face{font-family:block;src:url(oswald.ttf)}
+@font-face{font-family:round;src:url(montserrat.ttf)}
+*{margin:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+body{overflow:hidden;background:#224bc4}
+body:before,body:after{content:'';position:fixed;inset:0;pointer-events:none}
+body:before{background:linear-gradient(90deg,#e7f4ff11 1px,transparent 1px) center / var(--g) var(--g),linear-gradient(#e7f4ff11 1px,transparent 1px) center / var(--g) var(--g),radial-gradient(ellipse at 32% 14%,#3965da,#214dcc 52%,#1438a4 110%);--g:clamp(26px,4vmin,42px)}
+body:after{background:var(--grain);opacity:.075}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+canvas:focus-visible{outline:2px dashed white;outline-offset:-8px}
+@font-face{font-family:mono;src:url(mono.ttf)}
+</style>
+<canvas tabindex="0" role="button" aria-label="The Secret Set. Sample ticket. Pull the red stub down or press Enter to tear."></canvas>
+<script src="tear.js"></script></html>

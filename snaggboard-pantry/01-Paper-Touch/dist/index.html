@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snaggboard · Paper Touch</title>
+<style>
+*{margin:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+body{overflow:hidden;background:#f6f3e9}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:default}
+</style>
+<canvas id="sheet" aria-hidden="true"></canvas>
+<canvas id="folds" aria-label="Press or drag to crumple the paper. Release to smooth it out."></canvas>
+<script>
+const sheet=document.querySelector('#sheet'), surface=document.querySelector('#folds')
+const ctx=surface.getContext('2d'),rand=Math.random, tau=Math.PI*2
+function canvas(n){const c=document.createElement('canvas');c.width=c.height=n;return c}
+const table=Float32Array.from({length:65536},()=>rand()*2-1)
+function noise(x,y){
+ let i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j
+ u*=u*(3-2*u);v*=v*(3-2*v)
+ let k=(i+j*256)&65535
+ return (table[k]*(1-u)+table[(k+1)&65535]*u)*(1-v)+(table[(k+256)&65535]*(1-u)+table[(k+257)&65535]*u)*v
+}
+function resize(){
+ const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2,Math.sqrt(5000000/(w*h)))
+ sheet.width=surface.width=Math.ceil(w*d);sheet.height=surface.height=Math.ceil(h*d)
+ ctx.setTransform(d,0,0,d,0,0)
+ const g=sheet.getContext('2d'),W=sheet.width,H=sheet.height,img=g.createImageData(W,H),p=img.data
+ for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++){
+  const a=x/d,b=y/d
+  const t=3.8*noise(a/62,b/62)+2.6*noise(a/13,b/13)+3.3*noise(a/2.6,b/2)+15*(rand()-.5)-6*(x/W+y/H-1)
+  p[k++]=244+t;p[k++]=241+t;p[k++]=231+t;p[k++]=255
+ }
+ g.putImageData(img,0,0)
+ g.scale(d,d)
+ for(let i=0;i<w*h*.07;i++){
+  const x=rand()*w,y=rand()*h,a=rand()*tau,l=rand()**3*5+.5
+  g.strokeStyle=rand()<.5?'#fffefa55':'#6e53331a';g.lineWidth=.25+rand()*.48
+  g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l*Math.cos(a)*.5+.45,y+l*Math.sin(a)*.5+.35,x+l*Math.cos(a),y+l*Math.sin(a));g.stroke()
+ }
+ texture(w,h);wake()
+}
+// One continuous surface. Touch reveals shallow ridges that stay fixed in paper space.
+const grain=canvas(1),mask=canvas(1),brush=canvas(256)
+const pen=brush.getContext('2d'),soft=pen.createRadialGradient(128,128,0,128,128,128)
+for(const [r,c] of [[0,255],[.24,246],[.55,145],[.8,36],[1,0]])soft.addColorStop(r,'rgba(255,255,255,'+c/255+')')
+pen.fillStyle=soft;pen.fillRect(0,0,256,256)
+function texture(w,h){
+ const W=mask.width=grain.width=Math.ceil(w),H=mask.height=grain.height=Math.ceil(h)
+ const g=grain.getContext('2d'),im=g.createImageData(W,H),p=im.data,z=new Float32Array(W*H)
+ for(let y=0,k=0;y<H;y++)for(let x=0;x<W;x++,k++){
+  const a=x+2.6*noise(x/21,y/21),b=y+2.6*noise(y/23,-x/23)
+  const u=.83*a+.56*b,v=.83*b-.56*a
+  z[k]=2.6*Math.abs(noise(u/52,v/32))-
+   1.5*Math.abs(noise((a-b)/28,(a+b)/48))+
+   .65*Math.abs(noise(b/12,a/22))-.33*Math.abs(noise(u/10,v/6))+.09*noise(x/3,y/3)
+ }
+ for(let i=W+1;i<z.length-W-1;i++){
+  const slope=(z[i+1]-z[i-1])*.28+(z[i+W]-z[i-W])*.42
+  const light=Math.tanh(slope*5)
+  if(light>0){p.fill(255,i*4,i*4+3);p[i*4+3]=210*light}
+  else {p[i*4]=62;p[i*4+1]=48;p[i*4+2]=35;p[i*4+3]=-37*light}
+ }
+ g.putImageData(im,0,0)
+}
+const held=new Map(),marks=[],m=mask.getContext('2d')
+let frame=0
+function wake(){if(!frame)frame=requestAnimationFrame(draw)}
+function mark(id,x,y){
+ const point={x,y,born:performance.now(),end:Infinity}
+ marks.push(point);held.set(id,point);wake()
+}
+function release(e){
+ const point=held.get(e.pointerId)
+ if(point){point.end=performance.now();held.delete(e.pointerId);wake()}
+}
+surface.onpointerdown=e=>{surface.setPointerCapture(e.pointerId);mark(e.pointerId,e.clientX,e.clientY)}
+surface.onpointermove=e=>{
+ const a=held.get(e.pointerId)
+ if(!a)return
+ const dx=e.clientX-a.x,dy=e.clientY-a.y,n=Math.floor(Math.hypot(dx,dy)/15)
+ for(let i=1;i<=n;i++){
+  release(e);mark(e.pointerId,a.x+dx*i/n,a.y+dy*i/n)
+ }
+}
+surface.onlostpointercapture=surface.onpointerup=surface.onpointercancel=release
+window.onblur=()=>{for(const pointerId of held.keys())release({pointerId})}
+function draw(t){
+ frame=0
+ const w=mask.width,h=mask.height,r=Math.min(182,Math.max(118,Math.min(w,h)*.32))
+ ctx.clearRect(0,0,w,h)
+ m.globalCompositeOperation='source-over';m.clearRect(0,0,w,h)
+ m.globalCompositeOperation='source-over'
+ let moving=false
+ for(let i=marks.length-1;i>=0;i--){
+  const a=marks[i],age=Math.max(0,t-a.born),out=Math.max(0,(t-a.end-180)/1640)
+  if(out>=1){marks.splice(i,1);continue}
+  const grow=1-Math.max(0,1-age/200)**3,fade=1-out*out*(3-2*out)
+  const s=r*(.83+.17*grow)
+  m.globalAlpha=(.35+.65*grow)*fade
+  m.drawImage(brush,a.x-s,a.y-s,2*s,2*s)
+  if(age<200||isFinite(a.end))moving=true
+ }
+ m.globalAlpha=1
+ if(marks.length){
+  // Apply the mask once so repeated strokes never darken.
+  ctx.globalCompositeOperation='source-over'
+  ctx.drawImage(grain,0,0,w,h)
+  ctx.globalCompositeOperation='destination-in'
+  ctx.drawImage(mask,0,0,w,h)
+  ctx.globalCompositeOperation='source-over'
+ }
+ if(moving)wake()
+}
+resize();window.onresize=resize
+</script>
+</html>

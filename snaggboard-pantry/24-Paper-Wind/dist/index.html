@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Paper Wind · Snaggboard</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#fffaed;background:#284970;overflow:hidden}
+main{position:fixed;inset:0;background:radial-gradient(ellipse at 29% 9%,#7597b9,#486f9a 60%,#2d527c);touch-action:none}
+main:before{position:absolute;inset:0;content:'';background:var(--grain);opacity:.17;mix-blend-mode:overlay}
+canvas{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+footer{position:absolute;bottom:max(3.5%,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:space-between;width:min(93%,660px);pointer-events:none}
+button{font:italic clamp(16px,4.4vw,19px) Georgia,serif;color:inherit;padding:0;border:none;background:none;cursor:pointer;height:44px;pointer-events:auto}
+.icon{width:44px;border-radius:50%;border:1px solid #fff6df80;display:grid;place-items:center}
+.icon:hover{background:#ffffff20}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+@media(max-height:530px){footer{bottom:1%}}
+</style>
+<main><canvas aria-label="A paper dandelion. Swipe in any direction to send the seeds flying."></canvas>
+<footer><button class="icon" id="reset" aria-label="Restore the dandelion"><svg viewBox="0 0 24 24" width="21" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="hint">Swipe to stir the wind</button>
+<button id="sound" class="icon" aria-label="Paper sound" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.5 9q3 3 0 6M18 6q6 6 0 12"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg></button></footer></main>
+<script src="wind.js"></script></html>

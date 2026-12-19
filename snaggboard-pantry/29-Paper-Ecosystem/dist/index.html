@@ -1,0 +1,30 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paper Ecosystem · Snaggboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#faf0d6;color:#30291e;font-family:Georgia,serif;user-select:none;-webkit-user-select:none}main{position:relative;height:100dvh;isolation:isolate}canvas,#grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#grain{z-index:12;opacity:.65}
+button{font:inherit;cursor:pointer;color:inherit;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid #166c5c;outline-offset:5px}
+#hint{position:absolute;text-align:center;left:12%;right:12%;top:4%;font:italic clamp(17px,2.8vmin,28px) Georgia;pointer-events:none}
+.card,.slot{position:absolute;left:0;top:0;transform-origin:center;aspect-ratio:240/286}
+.slot[hidden]{display:none}.slot{border:2px dashed #80694847;display:grid;place-items:center;color:#877657;font-style:italic;font-size:clamp(13px,2vmin,19px)}
+.card{z-index:3;filter:drop-shadow(1px 2px 1px #4b240547) drop-shadow(3px 7px 5px #54290c36)}
+.card svg{display:block;width:100%;height:100%;transition:transform .25s}
+@media(hover:hover){.card:enabled:hover svg{filter:brightness(1.04)}}
+#ants{z-index:5}#pocket,#back{position:absolute;transform:translate(-50%,-50%);left:50%;aspect-ratio:330/230;top:76%}
+#back{filter:drop-shadow(2px 8px 6px #6f34164d);z-index:1}#pocket{z-index:7}#pocket svg,#back svg{display:block;width:100%;height:100%}
+nav{position:absolute;bottom:max(2.6%,env(safe-area-inset-bottom));display:flex;gap:12px;left:50%;transform:translateX(-50%);z-index:15}
+nav button,#close{display:grid;place-items:center;width:42px;height:42px;background:#fff9e8dd;border:1px solid #6b55384a;border-radius:50%}
+nav svg,#close svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+dialog{width:min(90vw,425px);padding:24px;background:#fff7df;color:#262219;border:0;box-shadow:0 8px 32px #26150655}
+dialog::backdrop{background:#28211380;backdrop-filter:blur(4px)}h2{margin:4px 0 22px;font-size:29px}#close{position:absolute;right:16px;top:16px}article{display:flex;align-items:center;gap:12px;border-top:1px solid #c3b999;padding:12px 0}article svg{width:56px}article b{font-size:19px}small{display:block;margin-top:5px;font:13px Arial}article button{margin-left:auto;text-decoration:underline;font-size:14px}
+@media(max-aspect-ratio:3/4){#hint{top:9%}#pocket,#back{top:73%}}
+@media(max-height:540px){#hint{top:3%}nav{left:auto;right:3%;transform:none}}
+</style>
+<main><canvas id=garden></canvas><div id=hint aria-live=polite>Tap a flyer to save it</div>
+<div id=back><svg viewBox="0 0 330 230"><path fill="#b13121" d="M0 77L155 5Q165 0 175 5L330 77V230H0Z"/><path fill="#862e24" d="M0 77H330L165 202Z"/><g id=stack></g></svg></div>
+<canvas id=ants></canvas>
+<button id=pocket aria-label="Open My Board"><svg viewBox="0 0 330 230">
+<path fill="#ee532e" d="M0 77L203 177L330 77V230H0Z"/><path fill="#fa7244" d="M330 77L0 230H330Z"/><path fill="#c63b24" d="M0 230L158 136Q165 132 172 136L330 230Z"/><path fill="#ff6035" d="M0 230L158 142Q165 138 172 142L330 230Z"/>
+<g transform="rotate(-3 165 173)"><rect x="68" y="145" width="194" height="55" rx="3" fill="#9a3623" opacity=".45"/><rect x="67" y="142" width="194" height="55" rx="3" fill="#fff3ce"/><text x="87" y="179" fill="#362018" font-size="28" font-weight="bold">My Board</text><circle cx="231" cy="170" r="18" fill="#392721"/><text id=count x="231" y="177" font-family="Arial" font-weight="bold" fill="#fff3ce" text-anchor="middle" font-size="20">0</text></g></svg></button>
+<div id=grain></div><nav><button id=reset aria-label="Return all flyers"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button aria-pressed=true id=sound aria-label="Paper sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class=on d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class=off d="M17 10l5 5m0-5-5 5"/></svg></button></nav></main>
+<dialog id=panel><button id=close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>My Board</h2><div id=list></div></dialog>
+<script src="eco.js"></script></html>

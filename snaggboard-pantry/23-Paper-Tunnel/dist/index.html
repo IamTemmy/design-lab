@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Paper Tunnel · Snaggboard</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#eee4cd;color:#253451;overflow:hidden}
+main{position:fixed;inset:0;background:radial-gradient(ellipse at 30% 22%,#fff9e9,#e5d8bc);touch-action:none;overflow:hidden}
+main:before{position:absolute;inset:0;content:'';background:var(--grain);opacity:.125}
+#stage{position:absolute;left:50%;top:46%;width:min(91vw,77vh);aspect-ratio:1;translate:-50% -50%;perspective:1400px;overflow:hidden;border-radius:9px;box-shadow:0 2px 4px #38201255,4px 14px 30px #3820124d;background:#15223c;cursor:grab}
+#scene{position:absolute;inset:0;transform-style:preserve-3d}
+canvas{position:absolute;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 0px #f6d39c) drop-shadow(1px 6px 5px #110f2880);will-change:transform}
+canvas:first-child{filter:drop-shadow(2px 12px 12px #41292266)}
+canvas:last-child{filter:drop-shadow(0 2px 1px #76554166)}
+#stage:active{cursor:grabbing}
+footer{position:absolute;bottom:max(2.3%,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:space-between;width:min(93%,660px)}
+button{font:italic clamp(14px,4vw,18px) Georgia,serif;color:inherit;padding:0;border:none;background:none;cursor:pointer;height:44px}
+.icon{width:44px;border-radius:50%;border:1px solid #25345159;display:grid;place-items:center}
+.icon:hover,.icon[aria-pressed=true]{background:#253451;color:#fff5dd}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+@media(max-height:560px){#stage{width:68vh;top:42%}footer{bottom:0}}
+#back{position:absolute;top:3%;left:4%;padding:0 15px;border-radius:30px;background:#fff5dfeb;box-shadow:0 2px 6px #29121f2b}#scene canvas{filter:none}#scene{transform-style:flat}footer{z-index:2}</style>
+<main><div id="stage" role="img" aria-label="A cut-paper campus at dusk"><div id="scene"></div></div>
+<footer><button id="tilt" class="icon" aria-label="Enable phone tilt" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(23 12 12)"/><path d="M3 14Q1 7 7 4M21 10Q23 17 17 20"/></svg></button><button id="hint">Tap to enter · Drag to look</button><button id="sound" class="icon" aria-label="Paper sound" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.5 9q3 3 0 6M18 6q6 6 0 12"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg></button></footer><button id="back" hidden>← Back</button></main>
+<script src="tunnel.js"></script></html>

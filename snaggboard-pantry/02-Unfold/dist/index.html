@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#214ac5">
+<title>Unfold · Snaggboard</title>
+<link rel="preload" href="80.webp" as="image">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#214ac5;overflow:hidden}
+button{appearance:none;position:fixed;inset:0;width:100%;height:100%;border:0;padding:0;color:#fffaea;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 32% 14%,#3863db,#214dcc 52%,#1438a4 106%);display:grid;grid-template:100% / 100%;place-items:center}
+button:before,button:after{content:"";position:absolute;inset:0;pointer-events:none}
+button:before{background-image:linear-gradient(90deg,#e7f4ff10 1px,transparent 1px),linear-gradient(#e7f4ff10 1px,transparent 1px);background-size:clamp(26px,4vmin,42px) clamp(26px,4vmin,42px);background-position:center}
+button:after{background:var(--grain);opacity:.045}
+button:focus-visible{outline:2px solid ivory;outline-offset:-8px}
+figure{position:relative;margin:0;width:min(119vw,94vh,960px);width:min(119vw,94dvh,960px);aspect-ratio:1;pointer-events:none}
+canvas{width:100%;height:100%;display:block}
+svg{position:absolute;top:64%;left:56%;width:26%;max-width:202px;overflow:visible;transition:opacity .17s,transform .3s}
+[aria-expanded=true] svg, [data-moving] svg{opacity:0;transform:translateY(8px);transition-duration:.09s}
+@media(max-aspect-ratio:4/5){svg{top:67%;left:53%;width:31%}}
+@media(prefers-reduced-motion:reduce){svg{transition:none}}
+</style>
+<button aria-label="Uncrumple paper" aria-expanded="false">
+<figure>
+<canvas width="1050" height="1050"></canvas>
+<svg viewBox="0 0 200 119" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<path d="M127 69C148 31 99 12 99 33C99 55 149 17 66 4 M79 1L64 4 74 16"/>
+<g transform="translate(19 93) rotate(-5) skewX(-9)" stroke-width="2.65">
+<path d="M10-16Q2 12 12 4 M1-8L16-10 M29-7C21-17 12 6 18 5Q22 6 29-7Q26 9 33 3 M39-9L36 16M39-3C52-21 56 2 40 4"/>
+<path d="M70-17Q62 10 72 3M61-8L76-10 M83-10C74-8 74 9 83 3C91-3 86-11 82-8"/>
+<path d="M108-10C99-7 100 10 109 3C116-4 113-11 107-8 M120-9L117 17M120-2C131-20 139 1 121 5 M138-1C154-4 147-15 140-7Q131 9 149 3 M155-9L154 5Q166-19 166-5T173 3"/>
+</g>
+</svg>
+</figure>
+</button>
+<script src="bounds.js"></script>
+<script>
+const btn=document.querySelector('button'),paper=document.querySelector('canvas'),ctx=paper.getContext('2d')
+const tile=document.createElement('canvas');tile.width=tile.height=320
+const g=tile.getContext('2d'),pixels=g.createImageData(320,320)
+for(let i=0;i<pixels.data.length;i+=4){
+ const v=Math.random()*255;pixels.data.fill(v,i,i+3);pixels.data[i+3]=255
+}
+g.putImageData(pixels,0,0);btn.style.setProperty('--grain','url('+tile.toDataURL()+')')
+const images=[],reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let pos=80,target=80,frame=0,current=-1
+function show(i){
+ if(i===current||!images[i])return
+ const [x,y,w]=paperBounds[i],scale=1050/w
+ ctx.clearRect(0,0,1050,1050)
+ ctx.drawImage(images[i],x*scale,y*scale,images[i].width*scale,images[i].height*scale)
+ current=i
+}
+function load(i){
+ const img=new Image();img.src=i+'.webp'
+ return img.decode().then(()=>{images[i]=img;if(Math.round(pos)===i)show(i)})
+}
+const first=load(80),ends=Promise.all([first,load(0)])
+const ready=ends.then(async()=>{
+ const queue=Array.from({length:79},(_,i)=>79-i)
+ await Promise.all(Array.from({length:6},async()=>{while(queue.length)await load(queue.shift())}))
+}).catch(()=>ends)
+// A single timeline runs from open (0) to compressed (1).
+const files=['open.wav','crumple.wav'].map(url=>fetch(url).then(r=>r.arrayBuffer()).catch(()=>null))
+let context,clips,voice,travel=1,revision=0
+function enableAudio(){
+ try{
+  if(!context){
+   context=new (window.AudioContext||window.webkitAudioContext)()
+   clips=files.map(async f=>{
+    const bytes=await f
+    if(!bytes)return null
+    return context.decodeAudioData(bytes).catch(()=>null)
+   })
+  }
+  if(context.state!=='running')return context.resume().catch(()=>{})
+ }catch{}
+}
+function silence(){
+ if(!voice)return
+ const now=context.currentTime
+ voice.gain.gain.cancelScheduledValues(now)
+ voice.gain.gain.setTargetAtTime(0,now,.004)
+ voice.source.stop(now+.022)
+ voice=null
+}
+function play(buffer,offset){
+ const source=context.createBufferSource(),gain=context.createGain()
+ source.buffer=buffer
+ source.connect(gain).connect(context.destination)
+ const start=context.currentTime
+ gain.gain.setValueAtTime(0,start)
+ gain.gain.linearRampToValueAtTime(.105,start+.008)
+ source.start(start,offset)
+ voice={source,gain}
+ return start
+}
+btn.onclick=async()=>{
+ const token=++revision
+ const resume=enableAudio()
+ cancelAnimationFrame(frame)
+ silence()
+ target=80-target
+ btn.setAttribute("data-moving","")
+ btn.setAttribute('aria-expanded',target===0)
+ btn.setAttribute('aria-label',target===0?'Crumple paper':'Uncrumple paper')
+ const closing=target===80,sign=closing?1:-1,from=travel
+ const [,buffer]=await Promise.all([reduced.matches?ends:ready,clips?.[+closing],Promise.race([resume,new Promise(resolve=>setTimeout(resolve,180))])])
+ if(token!==revision)return
+ const duration=buffer?.duration||(closing ? .86 : 1.08)
+ const offset=(closing?from:1-from)*duration
+ let audioStart
+ if(buffer&&context.state==='running'&&offset<duration){
+  try{audioStart=play(buffer,offset)}catch{}
+ }
+ const start=performance.now()
+ function tick(){
+  if(token!==revision)return
+  const elapsed=audioStart!==undefined&&context.state==='running'?context.currentTime-audioStart:(performance.now()-start)/1000
+  travel=reduced.matches?target/80:Math.min(1,Math.max(0,from+sign*elapsed/duration))
+  pos=80*(travel-.52*Math.sin(travel*2*Math.PI)/(2*Math.PI))
+  show(Math.round(pos))
+  if(travel!==target/80)frame=requestAnimationFrame(tick)
+  else btn.removeAttribute("data-moving")
+ }
+ tick()
+}
+</script>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paper Shadow Theatre · Snaggboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#210f19;color:#fee0ac;user-select:none;-webkit-user-select:none}
+main{height:100dvh;display:grid;justify-items:center;align-content:center;gap:3vh;background:radial-gradient(ellipse,#542330,transparent 75%)}
+canvas{width:min(96vw,min(105dvh,calc(120dvh - 60px)));aspect-ratio:1.25;box-shadow:0 12px 45px #10040cc9;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+footer{display:flex;align-items:center;justify-content:space-between;width:min(91vw,91dvh)}
+button{color:inherit;border:1px solid #ffdf9d55;background:none;border-radius:50%;height:44px;width:44px;display:grid;place-items:center;cursor:pointer}
+button:hover{background:#fff1}svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#hint{font:italic clamp(15px,2.3vh,22px) Georgia;border:none;width:auto;border-radius:22px}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+@media(max-aspect-ratio:4/5){canvas{width:min(98vw,68dvh);aspect-ratio:.81}}
+</style>
+<main><canvas aria-label="Paper shadow theatre. Drag the light over a trumpet player, a sousaphone player and a drummer. Use arrow keys to move the light." tabindex=0></canvas>
+<footer><button id=auto aria-label="Play the show" aria-pressed=false><svg viewBox="0 0 24 24"><path class=off d="M7 4l12 8-12 8z"/><path class=on d="M8 5v14M16 5v14"/></svg></button><button id=hint>Drag the light across the band</button><button aria-label="Sound" id=sound aria-pressed=true><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class=on d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class=off d="M17 10l5 5m0-5-5 5"/></svg></button></footer></main>
+<script src="show.js"></script></html>

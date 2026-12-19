@@ -1,0 +1,24 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paper Heartbeat · Snaggboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e5ada0;color:#642236;user-select:none;-webkit-user-select:none;overflow:hidden}
+main{height:100dvh;display:grid;align-content:center;justify-items:center;gap:5dvh;background:radial-gradient(ellipse at 28% 20%,#ffefce2b,transparent 78%)}
+button{font:inherit;background:none;color:inherit;padding:0;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+#stamp{width:min(81vw,68dvh);aspect-ratio:1;position:relative;transform:rotate(-5deg);touch-action:none;perspective:165vmin;isolation:isolate}
+canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#waves{inset:-35%;width:170%;height:170%;mask-image:radial-gradient(circle closest-side,#000 47%,#000d 54%,#0004 65%,transparent 77%)}
+#base{filter:drop-shadow(1px 2px 1px #80453566) drop-shadow(5px 12px 10px #71352444)}
+#heart{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.page{position:absolute;top:21%;width:29%;height:57%;transform-origin:0 50%;left:50%}
+.page canvas{filter:drop-shadow(3px 5px 4px #57082159)}
+footer{width:min(86vw,71dvh);display:flex;align-items:center;justify-content:space-between;gap:8px}
+footer button{border-radius:50%;width:44px;height:44px;border:1px solid #69213455;display:grid;place-items:center}
+footer button:hover{background:#fff2}
+#hint{font:italic clamp(17px,2.6vmin,23px) Georgia;border:0;width:auto;border-radius:12px;white-space:nowrap}
+svg{width:20px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+</style>
+<main><button id=stamp aria-label="Like this paper heart" aria-pressed=false><canvas id=base></canvas><canvas id=waves></canvas><canvas id=bloom></canvas><span id=heart></span><canvas id=sparks></canvas></button>
+<footer><button id=reset aria-label="Replay heartbeat"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id=hint>Tap to like</button>
+<button id=sound aria-pressed=true aria-label="Heartbeat sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class=on d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class=off d="M17 10l5 5m0-5-5 5"/></svg></button></footer></main>
+<script src="beat.js"></script></html>

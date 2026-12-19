@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Paper Erosion · Snaggboard</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#39231b;color:#fff1d9}
+main{position:fixed;inset:0;background:radial-gradient(ellipse at 24% 7%,#98654c,#633e30 65%,#472b24);touch-action:none;display:grid;place-items:center}
+main:before{content:'';position:absolute;inset:0;background:var(--grain);opacity:.19;mix-blend-mode:overlay}
+article{width:min(85vw,60vh);aspect-ratio:4/5;position:relative;transform:translateY(-4%) rotate(-3deg);box-shadow:1px 3px 5px #210c0780,7px 19px 27px #210d085e,15px 33px 65px #20100038;background:#f9e9c8}
+canvas{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none;cursor:crosshair}
+footer{position:absolute;bottom:max(3.8%,env(safe-area-inset-bottom));display:flex;width:min(94%,690px);align-items:center;justify-content:space-between}
+button{background:none;color:inherit;border:1px solid #ffeace66;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+button:hover{background:#fff1}span{font:italic clamp(15px,4.4vw,19px) Georgia,serif;transition:opacity .4s}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+@media(max-height:550px){footer{bottom:1%}article{width:54vh;transform:translateY(-8%) rotate(-3deg)}}
+</style>
+<main><article><canvas aria-label="Rub the lighthouse print to reveal the night underneath" tabindex="0"></canvas><canvas style="pointer-events:none" aria-hidden="true"></canvas></article>
+<footer><button aria-label="Restore daylight" id="reset"><svg viewBox="0 0 24 24" width="21" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><span>Rub the print to reveal night</span><button id="sound" aria-label="Paper sound" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.5 9q3 3 0 6M18 6q6 6 0 12"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg></button></footer></main>
+<script src="print.js"></script></html>

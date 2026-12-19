@@ -1,0 +1,22 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Impossible Paper · Snaggboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#273f51;color:#fff2d4;overflow:hidden;user-select:none;-webkit-user-select:none}
+main{height:100dvh;display:grid;place-content:center;justify-items:center;gap:clamp(20px,5vh,52px);background:radial-gradient(ellipse at 36% 18%,#d3f2ff16,#0002)}
+#card{width:min(85vw,72dvh);aspect-ratio:1;position:relative;touch-action:none;cursor:grab;transform:rotate(-2deg);box-shadow:0 2px 0 #c6b695,0 4px 0 #e6d6b3,1px 6px 3px #09152370,6px 18px 20px #09182866,15px 33px 60px #08141c50;perspective:175vmin;background:#eee0c1;-webkit-tap-highlight-color:transparent}
+#card:active{cursor:grabbing}
+.pane,.leaf,.face,.shade{position:absolute;inset:0}
+.leaf{transform-style:preserve-3d}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pane,.face{background-repeat:no-repeat}
+.shade{pointer-events:none}
+footer{width:min(89vw,76dvh);display:flex;justify-content:space-between;align-items:center;gap:6px}
+button{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;border-radius:50%;border:1px solid #ffeaca77;background:none;color:inherit}
+button:hover{background:#fff1}
+#next{width:auto;border:none;border-radius:22px;font:italic clamp(16px,2.4vmin,22px) Georgia}
+svg{width:20px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+@media(max-height:430px){main{gap:13px}}
+</style>
+<main><div id=card role=button tabindex=0></div>
+<footer><button id=prev aria-label="Fold back"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button id=next>Tap or drag to unfold</button><button aria-pressed=true id=sound aria-label="Paper sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class=on d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class=off d="M17 10l5 5m0-5-5 5"/></svg></button></footer></main>
+<script src="fold.js"></script></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Living Bulletin Board · Snaggboard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#bd8551;overflow:hidden;user-select:none;-webkit-user-select:none;color:#231d18}
+main{position:relative;height:100dvh;isolation:isolate;background:radial-gradient(ellipse at 40% 30%,#ffde8b18,#5f23002b);box-shadow:inset 0 0 60px #39180055}
+#board{position:absolute;inset:3% 2% max(88px,11%);perspective:1800px}
+button{color:inherit;cursor:pointer;border:none;background:none;padding:0}
+.fly{position:absolute;left:0;top:0;touch-action:none;cursor:grab;transform-origin:50% 6%;-webkit-tap-highlight-color:transparent}
+.fly:active{cursor:grabbing}
+.sheet{display:block;width:100%;height:100%;position:relative;background:#f9ebcf;box-shadow:1px 2px 3px #200d0277,4px 9px 11px #30130045;transform-origin:50% 4%;transition:box-shadow .2s,transform .2s}
+.sheet:after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain),linear-gradient(110deg,#fff2,transparent 40%,#36150010 95%,#fff3);mix-blend-mode:multiply}
+.sheet svg{width:100%;height:100%;display:block}
+.pin{width:7%;aspect-ratio:1;position:absolute;top:3%;left:46.5%;border-radius:50%;background:radial-gradient(circle at 32% 24%,white,var(--pin) 25%,#0009 110%),var(--pin);box-shadow:1px 2px 1px #2e0d0477,3px 6px 5px #22140766,inset 0 -2px 2px #0004;transition:transform .2s}
+.held .sheet,.fly:focus-visible .sheet{box-shadow:7px 19px 19px #250c0059,10px 36px 40px #3012004a;transform:scale(1.055) rotateX(-8deg)}
+.held .pin{transform:translateY(-11px) scale(1.24)}
+@media(hover:hover){.fly:hover .sheet{transform:rotateX(-9deg) scale(1.035);box-shadow:5px 14px 16px #36130055}}
+footer{position:absolute;bottom:max(2.6dvh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;white-space:nowrap}
+footer button,#close{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:30px;background:#fffae9;box-shadow:0 2px 3px #38160255,2px 6px 12px #381d0940;transition:transform .18s}
+footer button:hover{transform:translateY(-3px)}
+#add{width:auto;padding:0 21px 0 16px;gap:8px;background:#211e19;color:#fff7df;font:bold 15px Arial}
+footer svg,#close svg{width:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+dialog{background:none;border:0;padding:0;overflow:visible;width:min(86vw,61dvh);margin:auto}
+dialog::backdrop{background:#190d07a3;backdrop-filter:blur(5px)}
+#close{position:absolute;right:-15px;top:-15px;z-index:1}
+dialog .sheet{animation:rise .28s ease-out;box-shadow:0 20px 50px #0006}
+@keyframes rise{from{transform:translateY(8%) scale(.89) rotate(-3deg)}}
+</style>
+<main><section id=board aria-label="Campus flyers. Tap to read or drag to rearrange."></section>
+<footer><button id=reset aria-label="Reset board"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id=add><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Pin a new flyer</button><button aria-label="Paper sound" id=sound aria-pressed=true><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class=on d="M16 9q3 3 0 6M19 6q5 6 0 12"/><path class=off d="M17 10l5 5m0-5-5 5"/></svg></button></footer></main>
+<dialog id=modal><div id=print class=sheet></div><button id=close aria-label="Close flyer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+<script src="board.js"></script></html>
